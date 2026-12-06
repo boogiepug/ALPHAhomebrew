@@ -1309,72 +1309,6 @@
 	],
 	"spell": [
 		{
-			"name": "New Spell",
-			"level": 1,
-			"school": "A",
-			"time": [
-				{
-					"number": 1,
-					"unit": "action"
-				}
-			],
-			"range": {
-				"type": "point",
-				"distance": {
-					"type": "self"
-				}
-			},
-			"duration": [
-				{
-					"type": "instant"
-				}
-			],
-			"classes": {
-				"fromClassList": [
-					{
-						"name": "Wizard",
-						"source": "PHB"
-					}
-				],
-				"fromSubclass": [
-					{
-						"class": {
-							"name": "Fighter",
-							"source": "PHB"
-						},
-						"subclass": {
-							"name": "Eldritch Knight",
-							"shortName": "Eldritch Knight",
-							"source": "PHB"
-						}
-					},
-					{
-						"class": {
-							"name": "Rogue",
-							"source": "PHB"
-						},
-						"subclass": {
-							"name": "Arcane Trickster",
-							"shortName": "Arcane Trickster",
-							"source": "PHB"
-						}
-					}
-				]
-			},
-			"entries": [],
-			"source": "RealmsAcrossTime",
-			"feats": [
-				{
-					"name": "Magic Initiate",
-					"source": "PHB"
-				},
-				{
-					"name": "Strixhaven Initiate",
-					"source": "SCC"
-				}
-			]
-		},
-		{
 			"name": "Poisoned Words",
 			"source": "RealmsAcrossTime",
 			"page": 0,
@@ -2521,7 +2455,8 @@
 			],
 			"miscTags": [
 				"UBA",
-				"WLT"
+				"WLT",
+				"Rhapsody"
 			]
 		},
 		{
@@ -2564,7 +2499,8 @@
 				"strength"
 			],
 			"miscTags": [
-				"SMN"
+				"SMN",
+				"Anguish"
 			]
 		},
 		{
@@ -2610,7 +2546,21 @@
 			],
 			"savingThrow": [
 				"constitution"
-			]
+			],
+			"miscTags": [
+				"Anguish"
+			],
+			"fluff": {
+				"images": [
+					{
+						"type": "image",
+						"href": {
+							"type": "external",
+							"url": "https://github.com/boogiepug/ALPHAhomebrew/blob/main/images/Crushing%20Anguish.jpg?raw=true"
+						}
+					}
+				]
+			}
 		},
 		{
 			"name": "Empathetic Embrace",
@@ -2689,6 +2639,9 @@
 			],
 			"savingThrow": [
 				"wisdom"
+			],
+			"miscTags": [
+				"Anguish"
 			]
 		},
 		{
@@ -2741,6 +2694,9 @@
 			"savingThrow": [
 				"charisma",
 				"wisdom"
+			],
+			"miscTags": [
+				"Rhapsody"
 			]
 		},
 		{
@@ -2794,7 +2750,8 @@
 				"strength"
 			],
 			"miscTags": [
-				"SMN"
+				"SMN",
+				"Anguish"
 			]
 		},
 		{
@@ -3023,6 +2980,1250 @@
 			],
 			"miscTags": [
 				"SGT"
+			]
+		},
+		{
+			"name": "Harima's Caustic Goo",
+			"source": "RARealms",
+			"page": 0,
+			"level": 3,
+			"school": "V",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 120
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"You conjure and hurl a ball of goo at the target. The goo causes flesh it touches to feel like it is burning while also being extremely cold, creating a confusing mix of sensations which alter the target's emotional state.",
+				"The target must make a Dexterity saving throw. On a failed save the target takes {@damage 5d4} acid damage and becomes covered in goo. While covered, a creature gains 1 Anguish when it gains any amount of Rhapsody and takes {@damage 3d4} acid damage at the end of each of its turns. A creature may use an action to wipe away the goo. On a success the target takes {@damage 5d4} acid damage but does not become covered and the spell ends."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 4th level or higher, the damage (both initial and delayed) increases by {@dice 1d4} for each slot level above 3rd."
+					]
+				}
+			],
+			"damageInflict": [
+				"acid"
+			],
+			"savingThrow": [
+				"dexterity"
+			],
+			"miscTags": [
+				"Anguish"
+			]
+		},
+		{
+			"name": "Expose to Elements",
+			"source": "RealmsAcrossTime",
+			"level": 3,
+			"school": "A",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"You surround a large or smaller creature with a localized blizzard, then remove their protection from the elements. The target's space is filled with a pocket of frigid air, which moves with them. For the duration of this spell, the target must make a Constitution saving throw at the beginning of its turn, taking {@damage 3d6} cold damage on a failure.",
+				"When you cast this spell, the target must make a Charisma saving throw. On a failure all armor and protective clothing they are wearing vanishes into the ethereal plane. When this spell ends, their protective clothing and armor rematerializes on their body, just as it was when it vanished. A creature that would normally wear clothing but that is currently wearing no armor or protective clothing takes an additional {@damage 2d6} cold damage from failing the Constitution saving throw for this spell."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 4th level or higher, the damage increases by {@dice 1d6} (both from the saving throw and for wearing no protective clothing) for each slot level above 3rd. If you cast this spell using a spell slot of 5th level or higher the maximum size of creature it may effect is increased to huge and increases further to garganuan if cast using a spell slot of 7th level or higher."
+					]
+				}
+			],
+			"damageInflict": [
+				"cold"
+			],
+			"savingThrow": [
+				"charisma",
+				"constitution"
+			]
+		},
+		{
+			"name": "Fae Revel of Rumpus",
+			"source": "RealmsAcrossTime",
+			"level": 3,
+			"school": "C",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"You summon forth a 20ft-radius cloud of raucous pixies at a point in range, who were previously occupied with a rambunctious party. Once summoned, the pixies continue their revelry in the area affected by this spell. Though tiny, this proves an effective distraction for any in this space.",
+				"Any creature that starts its turn in the area or enters it for the first time must make a wisdom saving throw. On a failure the creature suffers a {@dice d4} penalty to attack rolls, ability checks, and saving throws while within the revel's space."
+			],
+			"savingThrow": [
+				"wisdom"
+			],
+			"miscTags": [
+				"SMN"
+			]
+		},
+		{
+			"name": "Forniform",
+			"source": "RealmsAcrossTime",
+			"level": 3,
+			"school": "T",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "an iron nail"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "hour",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"You channel objectifying energies into a creature, transforming them into a piece of furniture. Choose a willing creature within range and a piece of furniture that fits in a 10 foot cube and that weighs no more than 500 pounds.",
+				"The transformation lasts for the duration, or until the target drops to 0 hit points or dies. The new form can be made of wood, stone, or metal (or any combination of these materials) and functions as a mundane example of that piece of furniture would function. The target is capable of perceiving its surroundings, but is {@condition paralyzed}.",
+				"While transformed, the target's AC is 20 and they begin the transformation with 50 hit points. When it reverts to its normal form, the creature returns to the number of hit points it had before it transformed. If they revert as a result of dropping to 0 hit points, any excess damage carries over to their normal form.",
+				"As long as the excess damage doesn't reduce the creature's normal form to 0 hit points, they aren't knocked {@condition unconscious}.",
+				"The target's gear melds into the new form. The target can't activate, use, wield, or otherwise benefit from any of its equipment. The spell has no effect on a shapechanger or a creature with 0 hit points."
+			],
+			"conditionInflict": [
+				"paralyzed"
+			],
+			"miscTags": [
+				"WLT"
+			]
+		},
+		{
+			"name": "Glory's Exaltation",
+			"source": "RealmsAcrossTime",
+			"level": 5,
+			"school": "A",
+			"time": [
+				{
+					"number": 1,
+					"unit": "minute"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "self"
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "hour",
+						"amount": 1
+					}
+				}
+			],
+			"entries": [
+				"A halo of divine energy surrounds your head. From it beams of light burst forth and solidify, armoring you in bastion of divine energy. For the spell's duration your speed is 0 and you have {@quickref Cover||3||total cover}.",
+				"Any creature that spends at least 5 minutes worhipping whatever deity or entity they are beholden to at this pseudoalter you have constructed around yourself during the spell's duration gains the benefits of a short rest and may add your spellcasting ability modifier to the amount rolled for regaining hit points by utilizing hit dice. They also gain the following benefits for the next 24 hours:",
+				{
+					"type": "list",
+					"items": [
+						"They gain resistance to one damage type of your choice, except for bludgeoning, piercing, or slashing.",
+						"They can't be {@condition frightened}.",
+						"They double their proficiency bonus when making ability checks for a skill of your choice.",
+						"They gain {@dice 2d6} temporary hit points."
+					]
+				},
+				"For each creature that gains these benefits after the 4th, you must make a contested Charisma check against their Charisma"
+			],
+			"damageResist": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
+			],
+			"miscTags": [
+				"HL",
+				"THP"
+			]
+		},
+		{
+			"name": "Holy Pyre",
+			"source": "RealmsAcrossTime",
+			"level": 4,
+			"school": "V",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 30
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "an unlit match or piece of tinder"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"A sturdy wooden pole erupts from the ground behind the target, with a pyre of dry wood at its base. Chains spring forth from behind the pole, attempting to ensnare the target and bind it tight against the pole. The target must make a Strength saving throw. On a failure the target is {@condition restrained} to the pole and the pyre bursts into flame. At the start of their turns the target takes {@damage 3d6} fire damage. If the target is a fiend, undead, or has an evil alignment, they take {@damage 6d6} radiant damage instead.",
+				"As an action the target may make a Strength check vs your spell save DC. On a success, they break free and the spell ends."
+			],
+			"damageInflict": [
+				"fire",
+				"radiant"
+			],
+			"conditionInflict": [
+				"restrained"
+			],
+			"savingThrow": [
+				"strength"
+			],
+			"abilityCheck": [
+				"strength"
+			]
+		},
+		{
+			"name": "Iron Maiden",
+			"source": "RARealms",
+			"level": 5,
+			"school": "N",
+			"time": [
+				{
+					"number": 1,
+					"unit": "bonus"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"You manifest a spectral iron maiden under your control around a creature. The target must make a Dexterity saving throw. On a failure, they become {@condition restrained}. As an action, the {@condition restrained} creature may attempt to break free or a creature adjacent to it may attempt to free it by making a Strength saving throw, ending the effect on success.",
+				"When you cast this spell and as a bonus action on your following turns, you may make a ranged spell attack against the {@condition restrained} creature. On a hit the target takes {@damage 1d6} piercing damage for each point of Anguish it has and then gains 1",
+				{
+					"type": "entries",
+					"name": "Anguish.",
+					"entries": []
+				}
+			],
+			"damageInflict": [
+				"piercing"
+			],
+			"spellAttack": [
+				"R"
+			],
+			"savingThrow": [
+				"dexterity",
+				"strength"
+			],
+			"miscTags": [
+				"UBA",
+				"Anguish"
+			]
+		},
+		{
+			"name": "Luscious Duress",
+			"source": "RARealms",
+			"level": 3,
+			"school": "E",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"You reach into the mind of a hostile creature you can see within range and force them to focus on their suffering so that you may draw power from it. The target must make a Charisma saving throw. On a failure they take {@damage 1d6} necrotic damage for each point of Anguish they have and if they have at least 2",
+				"Anguish you regain a 1st level spell slot. On a success, they take half the damage and you do not regain a spell slot."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell at 4th level or higher, you may instead regain a spell slot with a maximum level equal to half of the target's Anguish to a maximum of 5th level."
+					]
+				}
+			],
+			"damageInflict": [
+				"necrotic"
+			],
+			"savingThrow": [
+				"charisma"
+			],
+			"miscTags": [
+				"SGT",
+				"Anguish"
+			]
+		},
+		{
+			"name": "Maelstrom of Anguish",
+			"source": "RARealms",
+			"level": 3,
+			"school": "V",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "sphere",
+				"distance": {
+					"type": "feet",
+					"amount": 20
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a fan"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"Until the spell ends, the air within 20 feet of you is a swirling vortex of rushing wind. All fog, smoke, or other gasses within this space are dispersed. Small or smaller flying creatures consider the space {@quickref difficult terrain||3} even while flying. Any ranged attack made with an arrow, bolt, or other non-magical ammunition are made with disadvantage if the projectile would pass through this space.",
+				"As a bonus action, you may coalesce the wind into an agonizing strike at a creature within this space. Make a ranged spell attack roll against a creature within 20 feet of you. On a hit, the target takes slashing damage equal to {@dice 1d8} + your spellcasting ability modifier + the amount of Anguish they have, and then they gain 1 Anguish."
+			],
+			"spellAttack": [
+				"R"
+			],
+			"miscTags": [
+				"UA",
+				"UBA",
+				"Anguish"
+			]
+		},
+		{
+			"name": "Melting Downpour",
+			"source": "RARealms",
+			"level": 3,
+			"school": "C",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 150
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a ladle with hardened paraffin in the scoop"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"You summon a 40-foot cylinder deluge of burning wax, causing it to run upon an area for a time. The affected area is {@quickref difficult terrain||3} as the melted wax makes the surface highly irregular.",
+				"When a creature enters the downpour for the first time or starts its turn there, it must make a Dexterity saving throw. On a failed save the creature takes {@damage 3d6} fire damage. If a creature fails the saving throw on a turn where it failed the saving throw for this spell on its previous turn, it gains 1 Anguish and takes bonus damage equal to its Anguish."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 4th or higher level, the damage increases by {@dice 1d6} for each slot level above 3rd"
+					]
+				}
+			],
+			"damageInflict": [
+				"fire"
+			],
+			"savingThrow": [
+				"dexterity"
+			],
+			"miscTags": [
+				"DFT",
+				"SMN",
+				"Anguish"
+			]
+		},
+		{
+			"name": "Mindbreak",
+			"source": "RARealms",
+			"level": 4,
+			"school": "E",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "touch"
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a implement for inducing pain"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					}
+				}
+			],
+			"entries": [
+				"You strike a creature within range, trying to overwhelm their conscious mind such that their fight or flight reflexes kick in.",
+				"Make a melee spell attack against a creature within your reach",
+				"On a hit the target takes {@damage 4d8} necrotic damage plus {@damage 1d6} necrotic damage for each point of Anguish it has, gains 1 Anguish and must succeed on a Wisdom saving throw or become {@condition frightened}.",
+				"While {@condition frightened} in this way the target may not cast spells or make ranged attacks, and deals bonus damage when it hits with a melee attack equal to its Strength modifier plus its Anguish.",
+				"The target may repeat the Wisdom saving throw at the end of each of its turns, ending the effect on a success."
+			],
+			"damageInflict": [
+				"necrotic"
+			],
+			"conditionInflict": [
+				"frightened"
+			],
+			"spellAttack": [
+				"M"
+			],
+			"savingThrow": [
+				"wisdom",
+				"Anguish"
+			],
+			"fluff": {
+				"images": [
+					{
+						"type": "image",
+						"href": {
+							"type": "external",
+							"url": "https://github.com/boogiepug/ALPHAhomebrew/blob/main/images/Mindbreak.webp?raw=true"
+						}
+					}
+				]
+			}
+		},
+		{
+			"name": "Paraffin Blast",
+			"source": "RARealms",
+			"level": 2,
+			"school": "V",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "cone",
+				"distance": {
+					"type": "feet",
+					"amount": 15
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a candle"
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"With a flick of the wrist, you spray out a burning spread of paraffin wax. Each creature in a 15-foot cone must make a Dexterity saving throw. On a failure, the creature takes {@damage 3d6} fire damage and the next time it takes fire damage it gains 1",
+				"Anguish then suffers {@damage 1d6} fire damage for each point of Anguish it has. On a success, the creature takes half damage and does not take additional damage when it is next dealt fire damage."
+			],
+			"damageInflict": [
+				"fire"
+			],
+			"savingThrow": [
+				"dexterity"
+			],
+			"miscTags": [
+				"Anguish"
+			]
+		},
+		{
+			"name": "Pediteres",
+			"source": "RARealms",
+			"level": 3,
+			"school": "V",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"You create a large foot of ethereal force above a creature within range before motioning it to stomp downward, mimicking your own motion. The target must make a Dexterity saving throw. On a success the creature takes {@damage 2d8} force damage. On a failure, choose one of the following effects:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Driving Heel",
+							"entry": "The heel strikes a vulnerable portion of the target, causing maximum damage with the blow. The target suffers {@damage 4d8} + your spellcasting ability modifier + their Anguish force damage and then gains 1 Anguish"
+						},
+						{
+							"type": "item",
+							"name": "Stomp Flat",
+							"entry": "The blow is spread out, but relentless in its motion. The target takes {@damage 4d8} force damage and is knocked {@condition prone}."
+						},
+						{
+							"type": "item",
+							"name": "Lateral Kick",
+							"entry": "The arcane construct strikes from the side, delivering a strong lateral blow. The target takes force damage equal to {@dice 4d8} + your spellcasting ability modifier and is pushed a number of feet equal to your spellcasting ability score."
+						}
+					]
+				}
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 4th level or higher, the damage for any effect of failing the saving throw increases by {@dice 1d8} for each spell slot above 3rd"
+					]
+				}
+			],
+			"damageInflict": [
+				"force"
+			],
+			"conditionInflict": [
+				"prone"
+			],
+			"savingThrow": [
+				"dexterity"
+			],
+			"miscTags": [
+				"Anguish"
+			]
+		},
+		{
+			"name": "Lockingbell",
+			"source": "RARealms",
+			"level": 4,
+			"school": "A",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a lily blossom"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					}
+				}
+			],
+			"entries": [
+				"You summon an ethereal bell which fastens itself to the target's spirit for the duration of the spell. The bell is attuned to the wavelength of aetheric energy needed for spellcasting by the target, and rings in a counter frequency to undo specific spellcasting. You may choose what form the bell takes, and how it is attached, but it is intangible and cannot affect the physical world.",
+				"The target must make a Charisma saving throw. On a failure, roll a {@dice d4}. For the duration of the spell the target cannot cast spells by spending a spell slot of a level equal to the result. For example if the result is a 3, the target may not cast spells using a 3rd level slot, but may still cast them by using a higher level spell slot."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a higher level spell slot, the dice rolled to determine the levels of spells affected and the number of dice rolled is increased. Casting with a 5th level spell slot uses {@dice 2d6}, 6th level {@dice 3d8}, and 7th level {@dice 4d10}. Target may not cast spells using slots of the levels rolled. In case of a tie, levels of spells affected equal to the number rolled and one below it (except for cantrips).",
+						"For example, if the result is 5, 6, 6, the target may not cast spells using 6th, 5th and 4th level slots, but may still cast them by using a higher level spell slot."
+					]
+				}
+			],
+			"savingThrow": [
+				"charisma"
+			],
+			"miscTags": [
+				"SMN"
+			]
+		},
+		{
+			"name": "Provoke Despair",
+			"source": "RARealms",
+			"level": 4,
+			"school": "E",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 120
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a token of neglect"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"You draw on the sensation a creature is experiencing and remove it to leave a hole of withdrawal. Target creature that has at least 1 point of either Rhapsody or Anguish must make a Charisma saving throw.",
+				"On a failure, roll a number of {@dice d6} equal to its total amount of Rhapsody and Anguish, to a maximum of 8. The creature takes psychic damage equal to the result and then loses all of its Rhapsody and Anguish. On a success, the target takes half damage and removes only half of their Rhapsody and Anguish.",
+				"In either case, until the spell ends, when the creature makes an ability check, attack roll, or saving throw it must roll a {@dice d4} and subtract the number rolled from the result."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 5th or higher level, the maximum amount of {@dice d6} that can be rolled increases by 1 for each slot level above 4th."
+					]
+				}
+			],
+			"savingThrow": [
+				"charisma"
+			],
+			"miscTags": [
+				"Rhapsody",
+				"Anguish"
+			]
+		},
+		{
+			"name": "Rejuvenating Rhapsody",
+			"source": "RARealms",
+			"level": 2,
+			"school": "V",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "cone",
+				"distance": {
+					"type": "feet",
+					"amount": 15
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"Each creature in a 15-foot cone regains hit points equal to {@dice 2d4} + your spellcasting ability modifier + your Rhapsody. You then must make a Constitution saving throw, losing half your total Rhapsody on a failure. The DC for this saving throw is equal to 8 + your total Rhapsody. Each creature healed by this spell gains 1 Rhapsody"
+			],
+			"savingThrow": [
+				"constitution"
+			],
+			"miscTags": [
+				"HL",
+				"Rhapsody"
+			]
+		},
+		{
+			"name": "Power Word: Freedom",
+			"source": "RealmsAcrossTime",
+			"level": 3,
+			"school": "A",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"A word of your choosing is imbued with energy as you speak it. Any spell or magical effects that cause a creature of your choosing within range to be {@condition restrained}, {@condition paralyzed}, or to reduce their speed to 0 are ended. In addition, that creature may spend 5 feet of movement on its next turn to escape any non-magical restraints, grapple, or imprisoning device (e.g. a cage).",
+				"If the target is adjacent to a hostile creature, you may teleport them to be adjacent to you."
+			]
+		},
+		{
+			"name": "Reverent Aura",
+			"source": "RealmsAcrossTime",
+			"level": 5,
+			"school": "E",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "self"
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "an oyster"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"Any creature other than yourself within 30 ft. of you that gains one or more Rhapsody gains that many plus 1. In addition, any creature other than yourself within 30 ft. of you when you cast this spell must make a Wisdom saving throw. On a failed save that creature is {@condition charmed} by you until the spell ends."
+			],
+			"conditionInflict": [
+				"charmed"
+			],
+			"savingThrow": [
+				"wisdom"
+			]
+		},
+		{
+			"name": "Reverent Aura",
+			"source": "RARealms",
+			"level": 5,
+			"school": "E",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "self"
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "an oyster"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"Any creature other than yourself within 30 ft. of you that gains one or more Rhapsody gains that many plus 1. In addition, any creature other than yourself within 30 ft. of you when you cast this spell must make a Wisdom saving throw. On a failed save that creature is {@condition charmed} by you until the spell ends."
+			],
+			"conditionInflict": [
+				"charmed"
+			],
+			"savingThrow": [
+				"wisdom"
+			],
+			"miscTags": [
+				"Rhapsody"
+			]
+		},
+		{
+			"name": "Silencing Counter",
+			"source": "RealmsAcrossTime",
+			"level": 4,
+			"school": "A",
+			"time": [
+				{
+					"number": 1,
+					"unit": "reaction",
+					"note": "which you take when you see a creature within 60 feet of you casting a spell"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"You attempt to interrupt a creature in the process of casting a spell. If the creature is casting a spell of 3rd level or lower, its spell fails and has no effect. If it is casting a spell of 4th level or higher, make an ability check using your spellcasting ability. The DC equals 10 + the spell's level. On a success, the creature's spell fails and has no effect.",
+				"In addition, you seal the target's mouth shut. The target may not use verbal components of spells and can only speak in unintelligible mumbles. As an action, the target may make a Charisma saving throw to remove the effect and return its mouth to normal"
+			],
+			"savingThrow": [
+				"charisma"
+			]
+		},
+		{
+			"name": "Restricting Barbs",
+			"source": "RealmsAcrossTime",
+			"level": 4,
+			"school": "C",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "the stem of a rose"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "hour",
+						"amount": 1
+					}
+				}
+			],
+			"entries": [
+				"You point at a spot on the ground that you can see within range, causing an eruption of vines in a 5 foor radius sphere around that point, to spring forth from where you designate. All large or smaller creatures within 5 feet of that point must make a Dexterity saving throw. On a failure the vines twist about the form of the target. The vines then sprout barbs, enticing any affected creature to hold perfectly still lest they tear their flesh upon them. When a creature ensnared by the vines makes an attack, casts a spell, or uses an item, they take {@damage 1d6} piercing damage. If an ensnared creature moves its full body more than an inch in any direction they take {@damage 8d6} piercing damage and the effect ends as they break free."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 5th or higher level, the damage for making an attack, casting a spell, or using an item increases by {@dice 1d6} for every two slot levels above 4th. In addition, the damage for moving increases by {@dice 1d6} for each slot level above 4th."
+					]
+				}
+			],
+			"damageInflict": [
+				"piercing"
+			],
+			"savingThrow": [
+				"dexterity"
+			],
+			"miscTags": [
+				"SGT"
+			],
+			"fluff": {
+				"images": [
+					{
+						"type": "image",
+						"href": {
+							"type": "external",
+							"url": "https://github.com/boogiepug/ALPHAhomebrew/blob/main/images/Restricting%20Barbs.png?raw=true"
+						}
+					}
+				]
+			}
+		},
+		{
+			"name": "Shadowbind",
+			"source": "RealmsAcrossTime",
+			"level": 7,
+			"school": "C",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 30
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a token of hopelessness"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"You manifest tendrils of darkness from the shadows around you which reach out and try to pull the target into a plane of suffering. The target must succeed on a Strength saving throw or be pulled into a demiplane of utter darkness.",
+				"The demiplane is a space of pure lightlessness filled with tortures of your own devising. When you cast the spell you may choose to have the plane exert torments of either false",
+				"Rhapsody or Anguish upon the target, but may theme the effects in a manner of your choosing. Depending on which type of torment is chosen, as a bonus action you may have the target suffer the appropriate effect below:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Anguish",
+							"entry": "The target gains 1 Anguish then suffers necrotic damage equal to its Anguish. For each turn beyond the first where the creature would have to make a Constitution saving throw for accruing more than its maximum Anguish, it has disadvantage on the saving throw."
+						},
+						{
+							"type": "item",
+							"name": "Rhapsody",
+							"entry": "The target gains 1 Rhapsody then suffers psychic damage equal to its Rhapsody. For each turn beyond the first where the creature would have to make a Constitution saving throw for accruing more than its maximum Rhapsody, it has disadvantage on the saving throw."
+						}
+					]
+				},
+				"While on the demiplane, the target is blind, {@condition incapacitated}, and {@condition restrained}. The target remains there until the spell ends, at which point the target reappears in the space it left or in the nearest unoccupied space if that space is occupied"
+			],
+			"conditionInflict": [
+				"incapacitated",
+				"restrained"
+			],
+			"savingThrow": [
+				"constitution",
+				"strength"
+			],
+			"miscTags": [
+				"UA",
+				"UBA",
+				"Rhapsody",
+				"Anguish"
+			]
+		},
+		{
+			"name": "Shared Endurance",
+			"source": "RARealms",
+			"level": 2,
+			"school": "D",
+			"time": [
+				{
+					"number": 1,
+					"unit": "reaction",
+					"condition": "which you take in response to a creature within range that you can see taking damage"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"The struggle you're experiencing helps your allies endure their own tribulations. You may receive the damage the target creature would take in their place. If both you and the target have at least 1 Anguish and you have more Anguish than the target, or if you have less hit points than the target, you gain resistance to that damage."
+			],
+			"miscTags": [
+				"SGT",
+				"Anguish"
+			]
+		},
+		{
+			"name": "Reprimand",
+			"source": "RealmsAcrossTime",
+			"level": 1,
+			"school": "E",
+			"time": [
+				{
+					"number": 1,
+					"unit": "reaction",
+					"condition": "which you can take when a creature makes an attack against you or targets you with a spell"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "round",
+						"amount": 1
+					}
+				}
+			],
+			"entries": [
+				"You let loose a scathing chastisement upon a creature you can see. The target has disadvantage on attack rolls against you and you have advantage on saving throws you are required to make for spells they cast until the end of their next turn."
+			],
+			"miscTags": [
+				"ADV",
+				"SGT"
+			]
+		},
+		{
+			"name": "Solitary Confinement",
+			"source": "RealmsAcrossTime",
+			"level": 7,
+			"school": "A",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "touch"
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "hour",
+						"amount": 1
+					}
+				}
+			],
+			"entries": [
+				"You touch a willing creature and surround them in an opaque sphere-shaped barrier of force. If the creature is embracing in a hug another creature, the sphere surrounds them both. The sphere is immovable, impermeable, invulnerable, and neither sound nor light pass through it. The sphere ensures a breathable atmosphere for the creature inside, but no air passes through the barrier. Nothing can penetrate the confines of the sphere, including teleportation or magic that allows planar travel. You may extend the duration of this spell by expending an additional spell slot. The duration is extended by a number of hours equal to the level of spell slot spent."
+			],
+			"miscTags": [
+				"WLT"
 			]
 		}
 	],
