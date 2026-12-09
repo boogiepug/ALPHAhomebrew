@@ -40,6 +40,40 @@
 			}
 		]
 	},
+    "variantrule": [
+		{
+			"name": "Anguish & Rhapsody",
+			"source": "RARealms",
+			"ruleType": ["V"],
+			"entries": [
+				"Many effects alter the spiritual and emotional state a creature is experiencing at any given moment. With that in mind, the goal of this rule is to represent the creature's current state in a simple manner. As such, one can think of Rhapsody and Anguish on their own as stats which one can accrue points in, similar to exhaustion. Various effects will interact with these points, such as multiplying damage or healing by the amount of points a creature has of a particular type. Rhapsody and Anguish exist as separate point pools, but they are combined here as their mechanics mostly match.",
+				"From a narrative perspective it should be noted that these experiences go well beyond the emotional norm. Anguish does not exist on the same scale as a paper cut but rather as a lasting impression that stays with the creature experiencing it. So too do some creatures have differing scales of what might be Anguish or Rhapsody in terms of how they experience the world. The goal of this mechanic is to capture the emotional and spiritual sensations that impact a creature's ability to perform.",
+				{
+					"type": "entries",
+					"name": "Maximum Values",
+					"entries": [
+						"Much like in real life, there is a limit of sensation a creature can endure before they begin to suffer consequences. Within the game, this maximum value is equal to half the Constitution score of the creature, rounded down (e.g. a creature with 18 Constitution may have a maximum of 9 Anguish or Rhapsody, respectively). If a creature would gain any points over their maximum, instead they must succeed on a DC 15 Constitution saving throw or suffer the following effects, depending on whether they are gaining Rhapsody or Anguish:",
+						{
+							"type": "list",
+							"items": [
+								{
+									"type": "item",
+									"name": "Rhapsody.",
+									"entry": "The creature is stunned until the end of its next turn and loses half of its Rhapsody as it is overcome with exuberance."
+								},
+								{
+									"type": "item",
+									"name": "Anguish.",
+									"entry": "The creature makes all ability checks and attack rolls with disadvantage until the end of its next turn. The creature also suffers a cumulative -1 penalty to its Wisdom and Charisma scores. This penalty can never reduce the creature's Wisdom or Charisma to less than 1. The creature's Wisdom and Charisma scores return to normal after 1 minute of not gaining any Anguish."
+								}
+							]
+						},
+						"Every time a creature is required to make a Constitution saving throw against these effects and succeeds, the DC for the saving throw is increased by 1. After 1 minute of gaining neither Rhapsody or Anguish, the saving throw DC is reset to 15. Regardless of the type, no creature may gain more Anguish or Rhapsody than half their Constitution score, and any excess points they would gain are lost."
+					]
+				}
+			]
+		}
+	],
 	"item": [
 		{
 			"name": "Switchblades",
@@ -1305,6 +1339,246 @@
 				},
 				"Specialist."
 			]
+		},
+		{
+			"name": "Bonds of Disruption",
+			"source": "RealmsAcrossTime",
+			"rarity": "very rare",
+			"wondrous": true,
+			"entries": [
+				"A set of metal bonds intended to disable the magical capabilities of those that wear them. A normal set includes:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Collar",
+							"entry": "Modulates the voice ever so slightly, but enough to break the connection to the aether so that vocalizations for spellcraft are disrupted. The wearer cannot satisfy the verbal component for spells."
+						},
+						{
+							"type": "item",
+							"name": "Wrist Cuffs",
+							"entry": "Induces a minute tremble in the fingers, just enough to remove the ability to do fine detail work via the hands. The wearer cannot satisfy the somatic components of spells, manipulate tools, or pick locks."
+						},
+						{
+							"type": "item",
+							"name": "Ankle Cuffs",
+							"entry": "Causes a minor amount of disorientation and lack of coordination, such that the wearer has to consciously concentrate to use their legs effectively. The wearer cannot concentrate on spells or move more than their movement speed on their turn (including for the {@action Dash} action)."
+						}
+					]
+				},
+				"This item overrides any class features, feats, abilities, or other effects"
+			]
+		},
+		{
+			"name": "Amethyst Wand",
+			"source": "RealmsAcrossTime",
+			"rarity": "rare",
+			"reqAttune": true,
+			"wondrous": true,
+			"recharge": "dawn",
+			"rechargeAmount": "{@dice 1d6 + 1}",
+			"charges": 7,
+			"entries": [
+				"A thick handled wand with an electrically charged amethyst in its handle. The top of the wand is a bulbous ended prong made of hollow hardened glass. The glass is filled with plasma, fueled by the charge from the amethyst, which conducts a mild electrical charge into all who touch it.",
+				"While holding this wand, you can use an action to make either an unarmed attack or a melee spell attack against a creature. If the attack hits, the target gains 1 Anguish then takes lightning damage equal to their current Anguish.",
+				"This wand has 7 charges. You can use an action to expend 1 or more of its charges to cast the {@spell Lightning Bolt} spell (save DC 15) from it. For 1 charge, you cast the 3rd-level version of the spell. You can increase the spell slot level by one for each additional charge you expend.",
+				"The wand regains {@dice 1d6 + 1} expended charges daily at dawn. If you suffer at least 15 lightning damage while holding this wand, you may use your reaction to add 1 charge to it."
+			],
+			"attachedSpells": [
+				"lightning bolt"
+			]
+		},
+		{
+			"name": "Blades of Gillevi",
+			"source": "RARealms",
+			"baseItem": "switchblades|RARealms",
+			"type": "M",
+			"rarity": "very rare",
+			"reqAttune": true,
+			"weight": 3,
+			"weaponCategory": "martial",
+			"property": [
+				"V"
+			],
+			"dmg1": "1d8",
+			"dmgType": "S",
+			"dmg2": "1d10",
+			"bonusWeapon": "+3",
+			"entries": [
+				"This set of switchblades feature a thicker handle, which houses a stronger arcane mechanism for unfurling and retracting the blades and the lines attached to them.",
+				"You gain a +3 bonus to attack and damage rolls made with this weapon and the range of this weapon when it is unfurled is increased to 20 feet for short range and 40 feet for long range.",
+				"This weapon gains different bonuses depending on if it is unfurled or retracted:",
+				{
+					"type": "entries",
+					"name": "Retracted",
+					"entries": [
+						"When a creature makes a melee attack against a target within 5 feet of you, you can use your reaction to become the target of the attack instead. If that attack hits you, you gain 1 Anguish.",
+						"You may also use this weapon to help you traverse terrain. As an action, you may unfurl it to shoot the blade tip out at high speed to imbed it in a wall or inanimate object within 40 feet. This weapon is tethered to that point, akin to holding a rope tied to it via a piton. You can retract the line as a bonus action, pulling yourself toward the tether point."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Unfurled",
+					"entries": [
+						"As an action you may twirl the blades about you in a whirling maelstrom. All creatures of your choice within 10 feet of you must succeed on a DC 17 Dexterity saving throw or take piercing damage equal to {@dice 2d4} + your Dexterity modifier + your proficiency bonus.",
+						"After you hit a creature with an attack, once per turn, you may either pull yourself to an unoccupied space adjacent to them or make a contested Strength check against the creature if it is your size or smaller. On a success, you pull them to an unoccupied space adjacent to you."
+					]
+				}
+			]
+		},
+		{
+			"name": "Blood-Tipped Whip",
+			"source": "RARealms",
+			"baseItem": "whip|PHB",
+			"type": "M",
+			"rarity": "uncommon",
+			"reqAttune": true,
+			"weight": 3,
+			"weaponCategory": "martial",
+			"property": [
+				"F",
+				"R"
+			],
+			"dmg1": "1d4",
+			"dmgType": "S",
+			"entries": [
+				"This weapon has Hemmorhage property. When you hit a creature with an attack using this weapon add 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} to that creature."
+			],
+			"miscTags": [
+				"Anguish"
+			]
+		},
+		{
+			"name": "Centering Vestments",
+			"source": "RARealms",
+			"baseItem": "scale mail|PHB",
+			"type": "MA",
+			"immune": [
+				"piercing"
+			],
+			"rarity": "very rare",
+			"reqAttune": true,
+			"weight": 45,
+			"ac": 14,
+			"stealth": true,
+			"entries": [
+				"An enchantment upon this armor deadens the nerves in the wearer and calms the mind.",
+				"You are immune to piercing damage and cannot gain {@variantrule Anguish & Rhapsody|RARealms|Anguish} points. If you would gain {@variantrule Anguish & Rhapsody|RARealms|Anguish}, instead you gain temporary hit points equal to the amount of ten times the {@variantrule Anguish & Rhapsody|RARealms|Anguish} you would have received."
+			],
+			"miscTags": [
+				"Rhapsody"
+			]
+		},
+		{
+			"name": "Clock Signet Ring",
+			"source": "RARealms",
+			"rarity": "legendary",
+			"reqAttune": true,
+			"wondrous": true,
+			"bonusAc": "+2",
+			"entries": [
+				"An aged brass ring made of two sections, one outside the other like a shell. The exterior section seems to move independent of the interior section, and does so with a rhythmic ticking that matches the passing of seconds. Carved upon the outer section are runic facsimiles of numbers from a long lost language.",
+				"This ring has the following properties:",
+				{
+					"type": "entries",
+					"name": "Curse of Speed",
+					"entries": [
+						"As an action you may speed up the ticking of the ring, targeting a creature you can see within 30 feet of you when you do so. The target must succeed on a DC 17 Wisdom saving62 Magic Items Curious Explorer's Guide throw or be cursed with overwhelming speed that it can barely control. For 1 minute the target experiences the following effects:",
+						{
+							"type": "list",
+							"items": [
+								"Its speed is doubled and it must use its full movement each turn. It must move only in a straight line during this movement. Colliding with a creature or object during this movement incurs damage to the cursed creature equivalent to falling the distance moved.",
+								"It gains a +2 bonus to its AC.",
+								"It has advantage on Dexterity saving throws.",
+								"It may not attack the same creature more than once during its turn and makes attack rolls with disadvantage."
+							]
+						},
+						"At the end of each of its turns the target may repeat the saving throw, ending the effect early on a success. Once you use this ability, it cannot be used again until you complete a long rest."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Boon of Leisure",
+					"entries": [
+						"As an action you may slow down the ticking of the ring, targeting a willing creature you can see within 120 feet of you when you do so. The target becomes blessed with a more leisurely experience in regards to the passing of time, allowing it more time to consider the best course of action. For 1 minute the target gains the following effects:",
+						{
+							"type": "list",
+							"items": [
+								"It gains advantage on attack rolls, ability checks, and saving throws. Other creatures have disadvantage on attack rolls against it.",
+								"Its movement may neither be improved or reduced other than by effects that would reduce its movement speed to 0. It may not take the {@action Dash} action.",
+								"Regardless of its abilities or magic items, it can only make one melee or ranged attack in a turn and may only cast spells with a casting time of 1 action."
+							]
+						},
+						"You may end the effect early at the beginning of your turn.",
+						"Once you use this ability, it cannot be used again until you complete a long rest."
+					]
+				}
+			],
+			"miscTags": [
+				"Rhapsody",
+				"Anguish"
+			]
+		},
+		{
+			"name": "Competency’s Impetus",
+			"type": "GV|DMG",
+			"inherits": {
+				"namePrefix": "Competency’s Impetus ",
+				"source": "RARealms",
+				"rarity": "rare",
+				"bonusWeapon": "+1",
+				"entries": [
+					"You have a +1 bonus to attack and damage rolls made with this magic weapon.",
+					"In place of an attack, you may bluntly inspire a creature within range with this weapon in an attempt to have them exceed in whatever endeavor they are undertaking. When you do so the creature gains the benefits of you having performed the Help action on them. You may choose to have that creature gain 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} as part of this process. If you do so, they add a bonus to the next ability check or attack roll they make equal to your Charisma modifier."
+				]
+			},
+			"source": "RARealms",
+			"rarity": "rare",
+			"bonusWeapon": "+1",
+			"entries": [
+				"This is a weapon variant for any blunt weapon",
+				"You have a +1 bonus to attack and damage rolls made with this magic weapon.",
+				"In place of an attack, you may bluntly inspire a creature within range with this weapon in an attempt to have them exceed in whatever endeavor they are undertaking. When you do so the creature gains the benefits of you having performed the Help action on them. You may choose to have that creature gain 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} as part of this process. If you do so, they add a bonus to the next ability check or attack roll they make equal to your Charisma modifier."
+			],
+			"miscTags": [
+				"Anguish"
+			]
+		},
+		{
+			"name": "Draconic Helmet of Infusion",
+			"source": "RealmsAcrossTime",
+			"rarity": "legendary",
+			"reqAttune": true,
+			"wondrous": true,
+			"entries": [
+				"After you are dealt acid, cold, fire, lightning, poison, or thunder damage, you may use a reaction to become attuned to that type of damage until you use this ability again. You are resistant to the damage type you are attuned to. If an attack targets you that deals damage of the type you are attuned to, that attack is made with disadvantage. If you make a saving throw for a spell or effect that deals that type of damage, you make it with advantage.",
+				"When you take damage of the type you are attuned to, this item gains a charge. This item can hold a maximum of 2 charges.",
+				"As an action you can expend a charge and let loose a breath attack of the damage type you are attuned to. All creatures in a 30 ft. cone must make a DC 17 Dexterity saving throw. On a failure they take {@damage 6d6} damage of the type you are attuned to. On a success, they take half as much damage."
+			]
+		},
+		{
+			"name": "Duelist's Dream",
+			"source": "RARealms",
+			"type": "P",
+			"rarity": "rare",
+			"entries": [
+				"A mixture of black and white colors swirl in this small, tall bottle, and the content itself smells of flowers mixed with iron.",
+				"When you drink this potion you feel an overwhelming sense of freedom from emotional burden. You may exchange any amount of your {@variantrule Anguish & Rhapsody|RARealms|Anguish for an equal amount of Rhapsody}, or vice versa. You gain the following effects until the end of your next turn:",
+				{
+					"type": "list",
+					"items": [
+						"You gain a bonus to your armor class equal to half of your {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}.",
+						"You gain a bonus to your attacks roll equal to half of your {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}."
+					]
+				}
+			],
+			"miscTags": [
+				"CNS",
+				"Rhapsody",
+				"Anguish"
+			]
 		}
 	],
 	"spell": [
@@ -2413,7 +2687,11 @@
 				}
 			],
 			"entries": [
-				"When you cast this spell, you lose all Rhapsody and Anguish points you currently have. Until the spell ends, you cannot gain Rhapsody or Anguish as your conceptual self eschews deriving importance from such sensations."
+				"When you cast this spell, you lose all  {@variantrule Anguish & Rhapsody|RARealms|Rhapsody and Anguish} points you currently have. Until the spell ends, you cannot gain {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish} as your conceptual self eschews deriving importance from such sensations."
+			],
+			"miscTags": [
+				"Anguish",
+				"Rhapsody"
 			]
 		},
 		{
@@ -2450,8 +2728,8 @@
 				}
 			],
 			"entries": [
-				"While within 15 feet of you, creatures of your choosing gain a +2 bonus to attack rolls and saving throws so long as they have one or more Rhapsody.",
-				"As a bonus action on your turn, you may have a willing creature within range gain 1 Rhapsody."
+				"While within 15 feet of you, creatures of your choosing gain a +2 bonus to attack rolls and saving throws so long as they have one or more {@variantrule Anguish & Rhapsody|RARealms|Anguish}.",
+				"As a bonus action on your turn, you may have a willing creature within range gain 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}."
 			],
 			"miscTags": [
 				"UBA",
@@ -2492,7 +2770,7 @@
 				}
 			],
 			"entries": [
-				"Choose a point on either an immovable object, the ground, a wall, or the ceiling within 10 feet of a creature in range. You summon two iron chains that spring forth from that point, their ends tipped with toothed clamps which attempt to attach themselves to the target. The target must make a Dexterity saving throw. On a failure the target cannot move more than 10 feet from the point the chains tether them to. A creature may use 15 feet of movement to make a Strength saving throw in an attempt to break free from the clamps. On a success they take {@dice 3d8} plus their Anguish piercing damage and gain 1 Anguish as they rip free of the clamps. On a failure, they gain 1 Anguish and remain tethered."
+				"Choose a point on either an immovable object, the ground, a wall, or the ceiling within 10 feet of a creature in range. You summon two iron chains that spring forth from that point, their ends tipped with toothed clamps which attempt to attach themselves to the target. The target must make a Dexterity saving throw. On a failure the target cannot move more than 10 feet from the point the chains tether them to. A creature may use 15 feet of movement to make a Strength saving throw in an attempt to break free from the clamps. On a success they take {@dice 3d8} plus their {@variantrule Anguish & Rhapsody|RARealms|Anguish} piercing damage and gain 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} as they rip free of the clamps. On a failure, they gain 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} and remain tethered."
 			],
 			"savingThrow": [
 				"dexterity",
@@ -2533,14 +2811,14 @@
 				}
 			],
 			"entries": [
-				"You create a pocket of intense gravity around a sensitive region of the target's anatomy, such as the genitals. The target must make a Constitution saving throw. On a failure the target takes {@damage 3d8} + their Anguish bludgeoning damage, gains 1 Anguish, and has disadvantage on attack rolls and ability checks until the end of its next turn. On a success the target takes half as much damage and they suffer no additional effects."
+				"You create a pocket of intense gravity around a sensitive region of the target's anatomy, such as the genitals. The target must make a Constitution saving throw. On a failure the target takes {@damage 3d8} + their {@variantrule Anguish & Rhapsody|RARealms|Anguish} bludgeoning damage, gains 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}, and has disadvantage on attack rolls and ability checks until the end of its next turn. On a success the target takes half as much damage and they suffer no additional effects."
 			],
 			"entriesHigherLevel": [
 				{
 					"type": "entries",
 					"name": "At Higher Levels",
 					"entries": [
-						"When you cast this spell using a spell slot of 3rd level or higher, the damage increases by {@dice 1d8} for each slot level above 2nd, and the Anguish gained increases by 1 for every two slots levels above 2nd."
+						"When you cast this spell using a spell slot of 3rd level or higher, the damage increases by {@dice 1d8} for each slot level above 2nd, and the {@variantrule Anguish & Rhapsody|RARealms|Anguish} gained increases by 1 for every two slots levels above 2nd."
 					]
 				}
 			],
@@ -2591,7 +2869,7 @@
 				}
 			],
 			"entries": [
-				"You weave a delicate enchantment through an affectionate and caring embrace in order to help the target recover from a trying ordeal. For each point of Rhapsody or Anguish the target had when you began to cast this spell (to a maximum of 4), they may roll one of their Hit Die and regain hit points equal to the result plus their Constitution modifier. without expending it during the next rest they take within an hour."
+				"You weave a delicate enchantment through an affectionate and caring embrace in order to help the target recover from a trying ordeal. For each point of {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish} the target had when you began to cast this spell (to a maximum of 4), they may roll one of their Hit Die and regain hit points equal to the result plus their Constitution modifier. without expending it during the next rest they take within an hour."
 			],
 			"entriesHigherLevel": [
 				{
@@ -2603,7 +2881,9 @@
 				}
 			],
 			"miscTags": [
-				"HL"
+				"HL",
+				"Anguish",
+				"Rhapsody"
 			]
 		},
 		{
@@ -2634,8 +2914,8 @@
 				}
 			],
 			"entries": [
-				"Your understanding of a creature's suffering aids you with influencing their mind to your own ends. As part of casting this spell, you ask the target creature one question. That creature must make a Wisdom saving throw, answering the question truthfully on a failure. If both you and the target have at least 1 Anguish, the target makes the saving throw with disadvantage.",
-				"If you have more Anguish than the target, and you both have at least 1 Anguish, they automatically fail the saving throw."
+				"Your understanding of a creature's suffering aids you with influencing their mind to your own ends. As part of casting this spell, you ask the target creature one question. That creature must make a Wisdom saving throw, answering the question truthfully on a failure. If both you and the target have at least 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}, the target makes the saving throw with disadvantage.",
+				"If you have more {@variantrule Anguish & Rhapsody|RARealms|Anguish} than the target, and you both have at least 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}, they automatically fail the saving throw."
 			],
 			"savingThrow": [
 				"wisdom"
@@ -2680,8 +2960,8 @@
 			"entries": [
 				"You transform a wide area into a reverent space which enchants and influences those within it an inspired reverence.",
 				"The air in a 300 foot radius sphere centered on you is altered for this effect, the cause of which may you choose as appropriate when you cast this spell. For example a deity of desire may bathe the area in a light which alters the minds of those within it, or plants begin puffing pollen into the air which is inhaled. This choice is purely aesthetic and has no effect on whether a creature is affected within the area.",
-				"When a creature enters the area for the first time or starts its turn there, it must make a Wisdom saving throw. On a failure, the creature becomes {@condition charmed}. While a creature is {@condition charmed} in this way, it makes Wisdom, Intelligence, and Charisma saving throws with disadvantage, and gains 1 Rhapsody at the start of its turns. In addition, a creature that is {@condition charmed} may not harm or take aggressive action against another creature. If a creature takes damage, it may make the saving throw again and does so with advantage.",
-				"If a creature within the area fails the saving throw for accruing Rhapsody over their maximum, they suffer {@damage 1d6} necrotic damage for each point of Rhapsody they have, then gain 1 level of {@condition exhaustion} instead of suffering the normal negative effects. When you cast this spell, you may choose any number of creatures that are unaffected by this, and instead are subject to the normal negative effects of gaining more",
+				"When a creature enters the area for the first time or starts its turn there, it must make a Wisdom saving throw. On a failure, the creature becomes {@condition charmed}. While a creature is {@condition charmed} in this way, it makes Wisdom, Intelligence, and Charisma saving throws with disadvantage, and gains 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} at the start of its turns. In addition, a creature that is {@condition charmed} may not harm or take aggressive action against another creature. If a creature takes damage, it may make the saving throw again and does so with advantage.",
+				"If a creature within the area fails the saving throw for accruing {@variantrule Anguish & Rhapsody|RARealms|Anguish} over their maximum, they suffer {@damage 1d6} necrotic damage for each point of {@variantrule Anguish & Rhapsody|RARealms|Anguish} they have, then gain 1 level of {@condition exhaustion} instead of suffering the normal negative effects. When you cast this spell, you may choose any number of creatures that are unaffected by this, and instead are subject to the normal negative effects of gaining more",
 				"Rhapsody than their maximum."
 			],
 			"damageInflict": [
@@ -2735,7 +3015,7 @@
 			"entries": [
 				"Reaching into the far reaches of reality, you summon forth a fragment of a tentacled terror from beyond the veil. Every surface in an area 300 feet in radius centered upon you when you cast the spell begins to sprout tentacles which search for any creature it can find.",
 				"For the duration of the spell, all creatures move at half speed within the area. When a creature that is not {@condition restrained} by the tentacles enters the area for the first time or starts its turn there, it must make a Dexterity saving throw. On a failed save the creature takes {@damage 10d6} psychic damage, then becomes {@condition restrained} by the tentacles. On a success, they take half as much damage and do not become {@condition restrained}.",
-				"Any creature that ends its turn {@condition restrained} by the tentacles gains 1 Anguish and must make a Constitution saving throw. On a failed save, that creature takes {@damage 1d6} psychic damage for each point of Anguish it has. If a creature fails this saving throw while it has maximum Anguish, it must make the Constitution saving throw for accruing more than their maximum Anguish with disadvantage while they remain {@condition restrained} by the tentacles. As an action, a creature may either attempt to escape being {@condition restrained} by the tentacles or free another creature by succeeding on a Strength saving throw.",
+				"Any creature that ends its turn {@condition restrained} by the tentacles gains 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} and must make a Constitution saving throw. On a failed save, that creature takes {@damage 1d6} psychic damage for each point of {@variantrule Anguish & Rhapsody|RARealms|Anguish} it has. If a creature fails this saving throw while it has maximum {@variantrule Anguish & Rhapsody|RARealms|Anguish}, it must make the Constitution saving throw for accruing more than their maximum {@variantrule Anguish & Rhapsody|RARealms|Anguish} with disadvantage while they remain {@condition restrained} by the tentacles. As an action, a creature may either attempt to escape being {@condition restrained} by the tentacles or free another creature by succeeding on a Strength saving throw.",
 				"When you cast this spell, you may choose whether or not it affects you."
 			],
 			"damageInflict": [
@@ -3012,7 +3292,7 @@
 			],
 			"entries": [
 				"You conjure and hurl a ball of goo at the target. The goo causes flesh it touches to feel like it is burning while also being extremely cold, creating a confusing mix of sensations which alter the target's emotional state.",
-				"The target must make a Dexterity saving throw. On a failed save the target takes {@damage 5d4} acid damage and becomes covered in goo. While covered, a creature gains 1 Anguish when it gains any amount of Rhapsody and takes {@damage 3d4} acid damage at the end of each of its turns. A creature may use an action to wipe away the goo. On a success the target takes {@damage 5d4} acid damage but does not become covered and the spell ends."
+				"The target must make a Dexterity saving throw. On a failed save the target takes {@damage 5d4} acid damage and becomes covered in goo. While covered, a creature gains 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} when it gains any amount of {@variantrule Anguish & Rhapsody|RARealms|Anguish} and takes {@damage 3d4} acid damage at the end of each of its turns. A creature may use an action to wipe away the goo. On a success the target takes {@damage 5d4} acid damage but does not become covered and the spell ends."
 			],
 			"entriesHigherLevel": [
 				{
@@ -3325,12 +3605,7 @@
 			],
 			"entries": [
 				"You manifest a spectral iron maiden under your control around a creature. The target must make a Dexterity saving throw. On a failure, they become {@condition restrained}. As an action, the {@condition restrained} creature may attempt to break free or a creature adjacent to it may attempt to free it by making a Strength saving throw, ending the effect on success.",
-				"When you cast this spell and as a bonus action on your following turns, you may make a ranged spell attack against the {@condition restrained} creature. On a hit the target takes {@damage 1d6} piercing damage for each point of Anguish it has and then gains 1",
-				{
-					"type": "entries",
-					"name": "Anguish.",
-					"entries": []
-				}
+				"When you cast this spell and as a bonus action on your following turns, you may make a ranged spell attack against the {@condition restrained} creature. On a hit the target takes {@damage 1d6} piercing damage for each point of {@variantrule Anguish & Rhapsody|RARealms|Anguish} it has and then gains 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}"
 			],
 			"damageInflict": [
 				"piercing"
@@ -3376,14 +3651,14 @@
 			],
 			"entries": [
 				"You reach into the mind of a hostile creature you can see within range and force them to focus on their suffering so that you may draw power from it. The target must make a Charisma saving throw. On a failure they take {@damage 1d6} necrotic damage for each point of Anguish they have and if they have at least 2",
-				"Anguish you regain a 1st level spell slot. On a success, they take half the damage and you do not regain a spell slot."
+				"{@variantrule Anguish & Rhapsody|RARealms|Anguish} you regain a 1st level spell slot. On a success, they take half the damage and you do not regain a spell slot."
 			],
 			"entriesHigherLevel": [
 				{
 					"type": "entries",
 					"name": "At Higher Levels",
 					"entries": [
-						"When you cast this spell at 4th level or higher, you may instead regain a spell slot with a maximum level equal to half of the target's Anguish to a maximum of 5th level."
+						"When you cast this spell at 4th level or higher, you may instead regain a spell slot with a maximum level equal to half of the target's {@variantrule Anguish & Rhapsody|RARealms|Anguish} to a maximum of 5th level."
 					]
 				}
 			],
@@ -3433,7 +3708,7 @@
 			],
 			"entries": [
 				"Until the spell ends, the air within 20 feet of you is a swirling vortex of rushing wind. All fog, smoke, or other gasses within this space are dispersed. Small or smaller flying creatures consider the space {@quickref difficult terrain||3} even while flying. Any ranged attack made with an arrow, bolt, or other non-magical ammunition are made with disadvantage if the projectile would pass through this space.",
-				"As a bonus action, you may coalesce the wind into an agonizing strike at a creature within this space. Make a ranged spell attack roll against a creature within 20 feet of you. On a hit, the target takes slashing damage equal to {@dice 1d8} + your spellcasting ability modifier + the amount of Anguish they have, and then they gain 1 Anguish."
+				"As a bonus action, you may coalesce the wind into an agonizing strike at a creature within this space. Make a ranged spell attack roll against a creature within 20 feet of you. On a hit, the target takes slashing damage equal to {@dice 1d8} + your spellcasting ability modifier + the amount of {@variantrule Anguish & Rhapsody|RARealms|Anguish} they have, and then they gain 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}."
 			],
 			"spellAttack": [
 				"R"
@@ -3479,7 +3754,7 @@
 			],
 			"entries": [
 				"You summon a 40-foot cylinder deluge of burning wax, causing it to run upon an area for a time. The affected area is {@quickref difficult terrain||3} as the melted wax makes the surface highly irregular.",
-				"When a creature enters the downpour for the first time or starts its turn there, it must make a Dexterity saving throw. On a failed save the creature takes {@damage 3d6} fire damage. If a creature fails the saving throw on a turn where it failed the saving throw for this spell on its previous turn, it gains 1 Anguish and takes bonus damage equal to its Anguish."
+				"When a creature enters the downpour for the first time or starts its turn there, it must make a Dexterity saving throw. On a failed save the creature takes {@damage 3d6} fire damage. If a creature fails the saving throw on a turn where it failed the saving throw for this spell on its previous turn, it gains 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} and takes bonus damage equal to its {@variantrule Anguish & Rhapsody|RARealms|Anguish}."
 			],
 			"entriesHigherLevel": [
 				{
@@ -3536,8 +3811,8 @@
 			"entries": [
 				"You strike a creature within range, trying to overwhelm their conscious mind such that their fight or flight reflexes kick in.",
 				"Make a melee spell attack against a creature within your reach",
-				"On a hit the target takes {@damage 4d8} necrotic damage plus {@damage 1d6} necrotic damage for each point of Anguish it has, gains 1 Anguish and must succeed on a Wisdom saving throw or become {@condition frightened}.",
-				"While {@condition frightened} in this way the target may not cast spells or make ranged attacks, and deals bonus damage when it hits with a melee attack equal to its Strength modifier plus its Anguish.",
+				"On a hit the target takes {@damage 4d8} necrotic damage plus {@damage 1d6} necrotic damage for each point of {@variantrule Anguish & Rhapsody|RARealms|Anguish} it has, gains 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} and must succeed on a Wisdom saving throw or become {@condition frightened}.",
+				"While {@condition frightened} in this way the target may not cast spells or make ranged attacks, and deals bonus damage when it hits with a melee attack equal to its Strength modifier plus its {@variantrule Anguish & Rhapsody|RARealms|Anguish}.",
 				"The target may repeat the Wisdom saving throw at the end of each of its turns, ending the effect on a success."
 			],
 			"damageInflict": [
@@ -3550,8 +3825,7 @@
 				"M"
 			],
 			"savingThrow": [
-				"wisdom",
-				"Anguish"
+				"wisdom"
 			],
 			"fluff": {
 				"images": [
@@ -3563,7 +3837,10 @@
 						}
 					}
 				]
-			}
+			},
+			"miscTags": [
+				"Anguish"
+			]
 		},
 		{
 			"name": "Paraffin Blast",
@@ -3595,7 +3872,7 @@
 			],
 			"entries": [
 				"With a flick of the wrist, you spray out a burning spread of paraffin wax. Each creature in a 15-foot cone must make a Dexterity saving throw. On a failure, the creature takes {@damage 3d6} fire damage and the next time it takes fire damage it gains 1",
-				"Anguish then suffers {@damage 1d6} fire damage for each point of Anguish it has. On a success, the creature takes half damage and does not take additional damage when it is next dealt fire damage."
+				"{@variantrule Anguish & Rhapsody|RARealms|Anguish} then suffers {@damage 1d6} fire damage for each point of {@variantrule Anguish & Rhapsody|RARealms|Anguish} it has. On a success, the creature takes half damage and does not take additional damage when it is next dealt fire damage."
 			],
 			"damageInflict": [
 				"fire"
@@ -3643,7 +3920,7 @@
 						{
 							"type": "item",
 							"name": "Driving Heel",
-							"entry": "The heel strikes a vulnerable portion of the target, causing maximum damage with the blow. The target suffers {@damage 4d8} + your spellcasting ability modifier + their Anguish force damage and then gains 1 Anguish"
+							"entry": "The heel strikes a vulnerable portion of the target, causing maximum damage with the blow. The target suffers {@damage 4d8} + your spellcasting ability modifier + their {@variantrule Anguish & Rhapsody|RARealms|Anguish} force damage and then gains 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}"
 						},
 						{
 							"type": "item",
@@ -3682,7 +3959,7 @@
 		},
 		{
 			"name": "Lockingbell",
-			"source": "RARealms",
+			"source": "RealmsAcrossTime",
 			"level": 4,
 			"school": "A",
 			"time": [
@@ -3713,7 +3990,7 @@
 				}
 			],
 			"entries": [
-				"You summon an ethereal bell which fastens itself to the target's spirit for the duration of the spell. The bell is attuned to the wavelength of aetheric energy needed for spellcasting by the target, and rings in a counter frequency to undo specific spellcasting. You may choose what form the bell takes, and how it is attached, but it is intangible and cannot affect the physical world.",
+				"You summon an ethereal bell which fastens itself to the target's spirit for the duration of the spell. The bell is attuned to the wavelength of aetheric energy needed for spellcasting by the target, and rings in a counter frequency to undo specific spellcasting. You may choose what form the bell takes, and how it is {@condition attached|ConfC}, but it is intangible and cannot affect the physical world.",
 				"The target must make a Charisma saving throw. On a failure, roll a {@dice d4}. For the duration of the spell the target cannot cast spells by spending a spell slot of a level equal to the result. For example if the result is a 3, the target may not cast spells using a 3rd level slot, but may still cast them by using a higher level spell slot."
 			],
 			"entriesHigherLevel": [
@@ -3767,8 +4044,8 @@
 				}
 			],
 			"entries": [
-				"You draw on the sensation a creature is experiencing and remove it to leave a hole of withdrawal. Target creature that has at least 1 point of either Rhapsody or Anguish must make a Charisma saving throw.",
-				"On a failure, roll a number of {@dice d6} equal to its total amount of Rhapsody and Anguish, to a maximum of 8. The creature takes psychic damage equal to the result and then loses all of its Rhapsody and Anguish. On a success, the target takes half damage and removes only half of their Rhapsody and Anguish.",
+				"You draw on the sensation a creature is experiencing and remove it to leave a hole of withdrawal. Target creature that has at least 1 point of either {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish} must make a Charisma saving throw.",
+				"On a failure, roll a number of {@dice d6} equal to its total amount of  {@variantrule Anguish & Rhapsody|RARealms|Rhapsody and Anguish}, to a maximum of 8. The creature takes psychic damage equal to the result and then loses all of its  {@variantrule Anguish & Rhapsody|RARealms|Rhapsody and Anguish}. On a success, the target takes half damage and removes only half of their {@variantrule Anguish & Rhapsody|RARealms|Rhapsody and Anguish}.",
 				"In either case, until the spell ends, when the creature makes an ability check, attack roll, or saving throw it must roll a {@dice d4} and subtract the number rolled from the result."
 			],
 			"entriesHigherLevel": [
@@ -3816,7 +4093,7 @@
 				}
 			],
 			"entries": [
-				"Each creature in a 15-foot cone regains hit points equal to {@dice 2d4} + your spellcasting ability modifier + your Rhapsody. You then must make a Constitution saving throw, losing half your total Rhapsody on a failure. The DC for this saving throw is equal to 8 + your total Rhapsody. Each creature healed by this spell gains 1 Rhapsody"
+				"Each creature in a 15-foot cone regains hit points equal to {@dice 2d4} + your spellcasting ability modifier + your {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}. You then must make a Constitution saving throw, losing half your total {@variantrule Anguish & Rhapsody|RARealms|Rhapsody} on a failure. The DC for this saving throw is equal to 8 + your total {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}. Each creature healed by this spell gains 1 Rhapsody"
 			],
 			"savingThrow": [
 				"constitution"
@@ -4046,7 +4323,7 @@
 		},
 		{
 			"name": "Shadowbind",
-			"source": "RealmsAcrossTime",
+			"source": "RARealms",
 			"level": 7,
 			"school": "C",
 			"time": [
@@ -4080,7 +4357,7 @@
 			"entries": [
 				"You manifest tendrils of darkness from the shadows around you which reach out and try to pull the target into a plane of suffering. The target must succeed on a Strength saving throw or be pulled into a demiplane of utter darkness.",
 				"The demiplane is a space of pure lightlessness filled with tortures of your own devising. When you cast the spell you may choose to have the plane exert torments of either false",
-				"Rhapsody or Anguish upon the target, but may theme the effects in a manner of your choosing. Depending on which type of torment is chosen, as a bonus action you may have the target suffer the appropriate effect below:",
+				"{@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish} upon the target, but may theme the effects in a manner of your choosing. Depending on which type of torment is chosen, as a bonus action you may have the target suffer the appropriate effect below:",
 				{
 					"type": "list",
 					"style": "list-hang-notitle",
@@ -4088,12 +4365,12 @@
 						{
 							"type": "item",
 							"name": "Anguish",
-							"entry": "The target gains 1 Anguish then suffers necrotic damage equal to its Anguish. For each turn beyond the first where the creature would have to make a Constitution saving throw for accruing more than its maximum Anguish, it has disadvantage on the saving throw."
+							"entry": "The target gains 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} then suffers necrotic damage equal to its {@variantrule Anguish & Rhapsody|RARealms|Anguish}. For each turn beyond the first where the creature would have to make a Constitution saving throw for accruing more than its maximum Anguish, it has disadvantage on the saving throw."
 						},
 						{
 							"type": "item",
 							"name": "Rhapsody",
-							"entry": "The target gains 1 Rhapsody then suffers psychic damage equal to its Rhapsody. For each turn beyond the first where the creature would have to make a Constitution saving throw for accruing more than its maximum Rhapsody, it has disadvantage on the saving throw."
+							"entry": "The target gains 1 Rhapsody then suffers psychic damage equal to its {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}. For each turn beyond the first where the creature would have to make a Constitution saving throw for accruing more than its maximum {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}, it has disadvantage on the saving throw."
 						}
 					]
 				},
@@ -4143,7 +4420,7 @@
 				}
 			],
 			"entries": [
-				"The struggle you're experiencing helps your allies endure their own tribulations. You may receive the damage the target creature would take in their place. If both you and the target have at least 1 Anguish and you have more Anguish than the target, or if you have less hit points than the target, you gain resistance to that damage."
+				"The struggle you're experiencing helps your allies endure their own tribulations. You may receive the damage the target creature would take in their place. If both you and the target have at least 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} and you have more {@variantrule Anguish & Rhapsody|RARealms|Anguish} than the target, or if you have less hit points than the target, you gain resistance to that damage."
 			],
 			"miscTags": [
 				"SGT",
@@ -4221,6 +4498,385 @@
 			],
 			"entries": [
 				"You touch a willing creature and surround them in an opaque sphere-shaped barrier of force. If the creature is embracing in a hug another creature, the sphere surrounds them both. The sphere is immovable, impermeable, invulnerable, and neither sound nor light pass through it. The sphere ensures a breathable atmosphere for the creature inside, but no air passes through the barrier. Nothing can penetrate the confines of the sphere, including teleportation or magic that allows planar travel. You may extend the duration of this spell by expending an additional spell slot. The duration is extended by a number of hours equal to the level of spell slot spent."
+			],
+			"miscTags": [
+				"WLT"
+			]
+		},
+		{
+			"name": "Soporific Rain",
+			"source": "RealmsAcrossTime",
+			"level": 4,
+			"school": "C",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 150
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a bottle of ether"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"Until the spell ends, droplets of sleep-inducing rain fall in a 20-foot-tall cylinder within a 60-foot cylinder centered on a point you can see within range. The area is {@quickref Vision and Light||2||lightly obscured} for the duration.",
+				"When you cast this spell and as an action on each of your turns, roll {@dice 11d8}; the total is how many hit points of creatures this spell can affect. Creatures within the area are affected in ascending order of their current hit points (ignoring {@condition unconscious} creatures).",
+				"Starting with the creature that has the lowest current hit points, each creature affected by this spell falls {@condition unconscious} until the spell ends, the sleeper takes damage, or someone uses an action to shake or slap the sleeper awake. Subtract each creature's hit points from the total before moving on to58 Spells Curious Explorer's Guide the creature with the next lowest hit points. A creature's hit points must be equal to or less than the remaining total for that creature to be affected."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 5th level or higher, roll an additional {@dice 2d8} for each slot level above 4th. If this spell is cast using a 9th level spell slot, affected creatures can not be awakened until the spell ends"
+					]
+				}
+			],
+			"miscTags": [
+				"OBS",
+				"SGT"
+			]
+		},
+		{
+			"name": "Sour Stomach",
+			"source": "RealmsAcrossTime",
+			"level": 2,
+			"school": "C",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a bit of sheepskin"
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"You manifest a vile substance within the target's stomach, attempting to sicken them. The target must make a Constitution saving throw. On a failed save the target takes {@damage 2d8} poison damage, becomes {@condition poisoned} for 1 minute, and becomes {@condition stunned} until the end of its next turn as it vomits. On a success the target takes half as much damage and has disadvantage on attack rolls until the end of its next turn."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 3rd level or higher, the damage increases by {@dice 1d8} for each slot level above 2nd"
+					]
+				}
+			],
+			"damageInflict": [
+				"poison"
+			],
+			"conditionInflict": [
+				"poisoned",
+				"stunned"
+			],
+			"savingThrow": [
+				"constitution"
+			]
+		},
+		{
+			"name": "Stripped of Armor",
+			"source": "RealmsAcrossTime",
+			"level": 1,
+			"school": "A",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"With an uttered command, you attempt to strip the target of the worldly adornments that protect them. A target humanoid you can see within range must make a Charisma saving throw.",
+				"On a failure all mundane armor they are wearing drops to the floor around them."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 2nd level or higher, you may target an additional creature for each slot level above 1st"
+					]
+				}
+			],
+			"savingThrow": [
+				"charisma"
+			],
+			"miscTags": [
+				"SGT"
+			]
+		},
+		{
+			"name": "Telepathic Binding",
+			"source": "RARealms",
+			"level": 6,
+			"school": "A",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 30
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a piece of rope which relates to an important memory of a loved one"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "hour",
+						"amount": 1
+					}
+				}
+			],
+			"entries": [
+				"You weave your psychic presence into those of up to eight willing creatures, creating a link between them. The link creates a sense of being close to a cherished companion, safe and cared for, but does not affect the physical capabilities of those affected.",
+				"Until the spell ends the targets can communicate telepathically with each other, despite any languages they may or may not understand. This communication works over any distance, including across planes of existence.",
+				"When a creature takes damage while affected by this spell, another creature affected by this spell can as a reaction take half of that damage in place of the original creature. The creature using its reaction for this effect must be within 60 feet of the creature taking damage and damage transferred in this manner is taken as psychic damage to the receiving creature.",
+				"If a creature affected by this spell uses an ability, effect, or spell that determines a value based on its {@variantrule Anguish & Rhapsody|RARealms|Anguish or Rhapsody} it may use the {@variantrule Anguish & Rhapsody|RARealms|Anguish or Rhapsody} of any other creature affected by this spell within 60 feet of it."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 7th level, the duration of this spell extends to 8 hours, to 1 day at 8th spell slot level, and to 10 days when yo use 9th level spell slot."
+					]
+				}
+			],
+			"miscTags": [
+				"WLT",
+				"Rhapsody",
+				"Anguish"
+			]
+		},
+		{
+			"name": "Torrent Droplet",
+			"source": "RARealms",
+			"level": 0,
+			"school": "C",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 120
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"You summon and fling a single drop of water at high velocity.",
+				"On a hit, the target takes {@damage 1d10} piercing damage. If you target a creature that you hit with this spell in your previous turn, you may attempt to hit the exact spot on the creature the droplet hit previously, causing tremendous pain. When you choose to do so you suffer a -5 penalty to the attack roll, but if you score a hit the target gains 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} and you deal bonus damage equal to the target's {@variantrule Anguish & Rhapsody|RARealms|Anguish} plus your spellcasting modifier.",
+				"The force of the droplet increases when you reach higher levels. This spell's damage increases by {@dice 1d10} when you reach",
+				"5th level ({@dice 2d10}), 11th level ({@dice 3d10}), and 17th level ({@dice 4d10})."
+			],
+			"scalingLevelDice": {
+				"label": "piercing damage",
+				"scaling": {
+					"1": "1d10",
+					"5": "2d10",
+					"11": "3d10",
+					"17": "4d10"
+				}
+			},
+			"damageInflict": [
+				"piercing"
+			],
+			"miscTags": [
+				"SCL",
+				"SMN",
+				"Anguish"
+			]
+		},
+		{
+			"name": "Vortex Curse",
+			"source": "RealmsAcrossTime",
+			"level": 3,
+			"school": "V",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "minute",
+						"amount": 1
+					},
+					"concentration": true
+				}
+			],
+			"entries": [
+				"You curse the target with a vortex of magical energy. The target must succeed on a Charisma saving throw. On a failure, choose a damage type from among acid, cold, fire, force, lightning, necrotic, radiant, or thunder. When another creature takes damage of the chosen type within 30 feet of the cursed target, the cursed creature suffers half as much damage as the original target as the vortex draws in the specified energy.",
+				"A creature cursed in this way may attempt to remove the curse by using an action to make a Charisma saving throw, ending the effect on a success."
+			],
+			"savingThrow": [
+				"charisma"
+			]
+		},
+		{
+			"name": "Woeful Strike",
+			"source": "RARealms",
+			"level": 0,
+			"school": "V",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "radius",
+				"distance": {
+					"type": "feet",
+					"amount": 10
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a braided piece of leather cord"
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"You conjure barrage of negative emotional energy and lash out with it, making a melee spell attack roll against a creature within 10 feet of you. On a hit the target suffers psychic damage equal to {@dice 1d6} + the target's current {@variantrule Anguish & Rhapsody|RARealms|Anguish}.",
+				"This spell's damage increases when you reach certain levels.",
+				"At 5th level, the melee attack deals an additional {@damage 1d6} psychic damage to the target on a hit. This increases by an additional {@dice 1d6} at 11th level ({@dice 3d6}) and 17th level ({@dice 4d6})."
+			],
+			"scalingLevelDice": {
+				"label": "psychic damage",
+				"scaling": {
+					"1": "1d6",
+					"5": "1d6",
+					"11": "3d6",
+					"17": "4d6"
+				}
+			},
+			"damageInflict": [
+				"psychic"
+			],
+			"miscTags": [
+				"SCL",
+				"Anguish"
+			]
+		},
+		{
+			"name": "Yank",
+			"source": "RealmsAcrossTime",
+			"level": 1,
+			"school": "C",
+			"time": [
+				{
+					"number": 1,
+					"unit": "bonus"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a leash"
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"Using an ephemeral tether, you pull a willing creature to an unoccupied space adjacent to you. Despite this being a forced move, this movement still provokes opportunity attacks."
 			],
 			"miscTags": [
 				"WLT"
@@ -4640,7 +5296,7 @@
 			"subclassSource": "RARealms",
 			"level": 3,
 			"entries": [
-				"Path of the Red barbarians have mastered using intense Rhapsody and Anguish to fuel their fervor. They seek out such sensations, but must manage their experiences lest they become overwhelmed. Stronger examples of this path use a word of power to temporarily remove themselves from the world, gaining a respite from these sensations as a consequence",
+				"Path of the Red barbarians have mastered using intense {@variantrule Anguish & Rhapsody|RARealms|Rhapsody and Anguish} to fuel their fervor. They seek out such sensations, but must manage their experiences lest they become overwhelmed. Stronger examples of this path use a word of power to temporarily remove themselves from the world, gaining a respite from these sensations as a consequence",
 				{
 					"type": "refSubclassFeature",
 					"subclassFeature": "Sensational Zeal|Barbarian|PHB|Red|RARealms|3"
@@ -4661,8 +5317,8 @@
 			"level": 3,
 			"header": 2,
 			"entries": [
-				"You gain the ability to focus the physical sensations you’re feeling to overcome your physical limitations. Your Sensation is the total of your current Rhapsody and Anguish added together. You gain effects according to your Sensation, along with all previous effects, as defined by the {@i Sensation Table}.",
-				"If your Sensation ever exceeds your Constitution score, you must roll a number of d4 equal to the difference at the end of each of your turns and suffer necrotic damage equal to the result. Your hit point maximum is reduced by the same amount of damage taken from this effect, returning to normal after you complete a long rest. In addition, you may never become immune to necrotic damage and the maximum amount of Anguish or Rhapsody you can have is increased by 3.",
+				"You gain the ability to focus the physical sensations you’re feeling to overcome your physical limitations. Your Sensation is the total of your current {@variantrule Anguish & Rhapsody|RARealms|Rhapsody and Anguish} added together. You gain effects according to your Sensation, along with all previous effects, as defined by the {@i Sensation Table}.",
+				"If your Sensation ever exceeds your Constitution score, you must roll a number of d4 equal to the difference at the end of each of your turns and suffer necrotic damage equal to the result. Your hit point maximum is reduced by the same amount of damage taken from this effect, returning to normal after you complete a long rest. In addition, you may never become immune to necrotic damage and the maximum amount of {@variantrule Anguish & Rhapsody|RARealms|Anguish or Rhapsody} you can have is increased by 3.",
 				{
 					"type": "table",
 					"caption": "Sensation Table",
@@ -4681,7 +5337,7 @@
 						],
 						[
 							"3+",
-							"{@i Enjoy the Ordeal.} If you gain Rhapsody or Anguish, you may gain temporary hit points equal to your current Sensation."
+							"{@i Enjoy the Ordeal.} If you gain {@variantrule Anguish & Rhapsody|RARealms|Rhapsody and Anguish}, you may gain temporary hit points equal to your current Sensation."
 						],
 						[
 							"5+",
@@ -4713,7 +5369,7 @@
 			"level": 3,
 			"header": 2,
 			"entries": [
-				"As a reaction when you take damage you may roll a d4 and gain an amount of Anguish equal to the result. Alternately, when you heal or gain temporary hit points you may roll a d4 and gain Rhapsody equal to the result.",
+				"As a reaction when you take damage you may roll a d4 and gain an amount of {@variantrule Anguish & Rhapsody|RARealms|Anguish} equal to the result. Alternately, when you heal or gain temporary hit points you may roll a d4 and gain Rhapsody equal to the result.",
 				"The die you roll for this feature changes when you reach certain levels in this class. The die becomes a d6 at 6th level, a d8 at 10th level, and a d10 at 14th level."
 			]
 		},
@@ -4727,9 +5383,9 @@
 			"level": 6,
 			"header": 2,
 			"entries": [
-				"As a reaction to being targeted by an attack or spell, you may choose to automatically allow the attack to hit or fail the saving throw. If you do so, you gain Anguish equal to the damage dealt to you from that attack or spell up to the amount that would bring you to your maximum. You lose Anguish equal to the amount gained at the end of your next turn.",
+				"As a reaction to being targeted by an attack or spell, you may choose to automatically allow the attack to hit or fail the saving throw. If you do so, you gain {@variantrule Anguish & Rhapsody|RARealms|Anguish} equal to the damage dealt to you from that attack or spell up to the amount that would bring you to your maximum. You lose {@variantrule Anguish & Rhapsody|RARealms|Anguish} equal to the amount gained at the end of your next turn.",
 				"You may use this ability a number of times equal to your proficiency bonus and regain all spent uses when you finish a long rest.",
-				"In addition, you make saving throws to avoid the negative effects from having too much Anguish or Rhapsody with advantage."
+				"In addition, you make saving throws to avoid the negative effects from having too much {@variantrule Anguish & Rhapsody|RARealms|Anguish or Rhapsody} with advantage."
 			]
 		},
 		{
@@ -4755,7 +5411,7 @@
 			"level": 10,
 			"header": 2,
 			"entries": [
-				"If an effect from a creature other than yourself would remove Rhapsody or Anguish from you, you may choose to keep them instead. This feature may not be used for Rhapsody or Anguish being removed from a lack of sustaining them."
+				"If an effect from a creature other than yourself would remove {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish} from you, you may choose to keep them instead. This feature may not be used for {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish} being removed from a lack of sustaining them."
 			]
 		},
 		{
@@ -4794,7 +5450,7 @@
 			"level": 14,
 			"header": 2,
 			"entries": [
-				"You utter a singular word of power, freeing you of all sensation. Choose a word when you gain this feature. As a reaction to being targeted by an attack, spell, or other effect, you may speak that word to transport yourself to a demiplane of your own creation and imagining. When you do so, remove all Rhapsody and Anguish from yourself and end all conditions you are suffering from other than exhaustion, incapacitation, or unconsciousness. While in the demiplane your hit points may not change, and you may take no actions. You automatically return from this demiplane at the end of your next turn, reappearing in the space you left. If that space is occupied, you are shunted to the nearest free space.",
+				"You utter a singular word of power, freeing you of all sensation. Choose a word when you gain this feature. As a reaction to being targeted by an attack, spell, or other effect, you may speak that word to transport yourself to a demiplane of your own creation and imagining. When you do so, remove all {@variantrule Anguish & Rhapsody|RARealms|Rhapsody and Anguish} from yourself and end all conditions you are suffering from other than exhaustion, incapacitation, or unconsciousness. While in the demiplane your hit points may not change, and you may take no actions. You automatically return from this demiplane at the end of your next turn, reappearing in the space you left. If that space is occupied, you are shunted to the nearest free space.",
 				"You may use this ability a number of times equal to your Constituion modifier, to a minimum of 1. You regain all spent uses when you finish a long rest."
 			]
 		},
@@ -4828,8 +5484,8 @@
 			"level": 3,
 			"header": 2,
 			"entries": [
-				"When you join the College of Sirens at 3rd level, you learn the ability to take the emotions you’re feeling and channel them into your vocal chords, amplifying your powers. As a bonus action, you may perform an act upon yourself or focus on one happening to you that yields intense emotional sensation. If you do so, expend one use of your Bardic Inspiration dice and gain the rolled amount to either your Rhapsody or Anguish.",
-				"This ability may not bring you above your maximum Rhapsody or Anguish, and you need not make a saving throw if the result would have yielded a result more then your maximum."
+				"When you join the College of Sirens at 3rd level, you learn the ability to take the emotions you’re feeling and channel them into your vocal chords, amplifying your powers. As a bonus action, you may perform an act upon yourself or focus on one happening to you that yields intense emotional sensation. If you do so, expend one use of your Bardic Inspiration dice and gain the rolled amount to either your {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish}.",
+				"This ability may not bring you above your maximum {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish}, and you need not make a saving throw if the result would have yielded a result more then your maximum."
 			]
 		},
 		{
@@ -4842,7 +5498,7 @@
 			"level": 3,
 			"header": 2,
 			"entries": [
-				"As a reaction, when you gain any amount of either Rhapsody or Anguish points, you may add 1 point of that type to a willing creature within 60 feet who can hear and see you."
+				"As a reaction, when you gain any amount of either {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish} points, you may add 1 point of that type to a willing creature within 60 feet who can hear and see you."
 			]
 		},
 		{
@@ -4855,8 +5511,8 @@
 			"level": 6,
 			"header": 2,
 			"entries": [
-				"You make Constitution saving throws with advantage if you have at least one point of either Rhapsody or Anguish.",
-				"Starting at 14th level, if you have at least five points of either Rhapsody or Anguish, as a reaction when you are required to make a Concentration check you, rather than rolling, may choose to automatically succeed that check."
+				"You make Constitution saving throws with advantage if you have at least one point of either {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish}.",
+				"Starting at 14th level, if you have at least five points of either {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish}, as a reaction when you are required to make a Concentration check you, rather than rolling, may choose to automatically succeed that check."
 			]
 		},
 		{
@@ -4869,7 +5525,7 @@
 			"level": 6,
 			"header": 2,
 			"entries": [
-				"From 6th level, when a creature who can hear you while you have at least 3 points of either Rhapsody or Anguish rolls a Bardic Inspiration dice you gave them, they may add a bonus to that roll equal to either your current Rhapsody or Anguish, to a maximum of your Charisma modifier value."
+				"From 6th level, when a creature who can hear you while you have at least 3 points of either {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish} rolls a Bardic Inspiration dice you gave them, they may add a bonus to that roll equal to either your current {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish}, to a maximum of your Charisma modifier value."
 			]
 		},
 		{
@@ -4882,7 +5538,7 @@
 			"level": 14,
 			"header": 2,
 			"entries": [
-				"When you have experienced a large amount of emotion, you can channel the stored energy into an intense magical and emotional explosion. As an action you may expend either all Rhapsody or all Anguish points on yourself and create one of the following effects, depending on the type spent:",
+				"When you have experienced a large amount of emotion, you can channel the stored energy into an intense magical and emotional explosion. As an action you may expend either {@variantrule Anguish & Rhapsody|RARealms|all Rhapsody or all Anguish} points on yourself and create one of the following effects, depending on the type spent:",
 				{
 					"type": "entries",
 					"entries": [
@@ -4894,7 +5550,7 @@
 									"type": "entries",
 									"name": "Rhapsody",
 									"entries": [
-										"Your song enchants the minds of all creatures who can discern it. All creatures of your choosing  can hear you within 60 feet must make a Charisma saving throw. The DC of this save is equal to 8 + your proficiency bonus + the amount Rhapsody spent.",
+										"Your song enchants the minds of all creatures who can discern it. All creatures of your choosing  can hear you within 60 feet must make a Charisma saving throw. The DC of this save is equal to 8 + your proficiency bonus + the amount {@variantrule Anguish & Rhapsody|RARealms|Anguish} spent.",
 										"On a successful save your song is only slightly alluring and the target makes an attack roll, ability check, or saving throw it rolls a d4 and subtracts the number rolled from the result until the end of your next turn while you are within sight of them. On a failed save the target is charmed by you until the end of your next turn. While charmed in this way when the target makes an attack roll, ability check, or saving throw it does so with disadvantage."
 									]
 								},
@@ -4902,8 +5558,8 @@
 									"type": "entries",
 									"name": "Anguish",
 									"entries": [
-										"Your aria of anguish pierces the minds of creatures around you. All creatures of your choosing that can hear you within 60 feet must make a Charisma saving throw. The DC of this saving throw is 8 + your proficiency bonus + the amount of Anguish spent.",
-										"On a successful save the target finds your anguish only mildly distracting and has disadvantage on attack rolls until the end of its next turn. On a failed save the target psychically empathizes with your experience, roll a number of d6 equal to the amount of Anguish you spent, the target takes psychic damage equal to the result."
+										"Your aria of anguish pierces the minds of creatures around you. All creatures of your choosing that can hear you within 60 feet must make a Charisma saving throw. The DC of this saving throw is 8 + your proficiency bonus + the amount of {@variantrule Anguish & Rhapsody|RARealms|Anguish} spent.",
+										"On a successful save the target finds your anguish only mildly distracting and has disadvantage on attack rolls until the end of its next turn. On a failed save the target psychically empathizes with your experience, roll a number of d6 equal to the amount of {@variantrule Anguish & Rhapsody|RARealms|Anguish} you spent, the target takes psychic damage equal to the result."
 									]
 								}
 							]
@@ -5013,7 +5669,7 @@
 			"level": 6,
 			"header": 2,
 			"entries": [
-				"You have learned to draw power from succeeding in your annoying agenda. When the creature you have marked via the Invite Retribution feature causes you to take damage, you may gain 1 Rhapsody then gain temporary hit points equal to twice your current Rhapsody."
+				"You have learned to draw power from succeeding in your annoying agenda. When the creature you have marked via the Invite Retribution feature causes you to take damage, you may gain 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} then gain temporary hit points equal to twice your current {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}."
 			]
 		},
 		{
@@ -5026,7 +5682,7 @@
 			"level": 14,
 			"header": 2,
 			"entries": [
-				"As a reaction when the creature you have marked via the Invite Retribution feature targets only you with an attack, ability, or spell you may predict you will overcome whatever torment is being brought upon you. If the triggering attack fails to hit you, or you succeed on the first saving throw or ability check required by the effect, you may regain 3 uses of your bardic inspiration. However if the attack hits you, or you fail the first saving throw or ability check required by the effect, you gain 5 Anguish."
+				"As a reaction when the creature you have marked via the Invite Retribution feature targets only you with an attack, ability, or spell you may predict you will overcome whatever torment is being brought upon you. If the triggering attack fails to hit you, or you succeed on the first saving throw or ability check required by the effect, you may regain 3 uses of your bardic inspiration. However if the attack hits you, or you fail the first saving throw or ability check required by the effect, you gain 5 {@variantrule Anguish & Rhapsody|RARealms|Anguish}."
 			]
 		},
 		{
@@ -5194,11 +5850,11 @@
 					"rows": [
 						[
 							"< 50%",
-							"At the start of the creature’s turn, they may gain 1 Rhapsody."
+							"At the start of the creature’s turn, they may gain 1 {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}."
 						],
 						[
 							"< 10%",
-							"When the creature is healed, they heal an additional d6 for each point of Rhapsody they have."
+							"When the creature is healed, they heal an additional d6 for each point of {@variantrule Anguish & Rhapsody|RARealms|Anguish} they have."
 						],
 						[
 							"1",
@@ -5340,7 +5996,7 @@
 							"type": "entries",
 							"name": "Uninhibiting Aroma.",
 							"entries": [
-								"The target has disadvantage on saving throws against your spells and abilities that add Rhapsody to the target. In addition, as a reaction to the target gaining any amount of Rhapsody, you may have the target gain 1 additional Rhapsody. This effect lasts for 1 hour."
+								"The target has disadvantage on saving throws against your spells and abilities that add {@variantrule Anguish & Rhapsody|RARealms|Anguish} to the target. In addition, as a reaction to the target gaining any amount of {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}, you may have the target gain 1 additional {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}. This effect lasts for 1 hour."
 							]
 						},
 						{
@@ -5480,14 +6136,14 @@
 							"type": "entries",
 							"name": "(Aggressive) Punishing Strike.",
 							"entries": [
-								"When you hit with a ranged attack, you may add 1 Anguish to the target and then deal bonus piercing damage equal to the target’s Anguish."
+								"When you hit with a ranged attack, you may add 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} to the target and then deal bonus piercing damage equal to the target’s {@variantrule Anguish & Rhapsody|RARealms|Anguish}."
 							]
 						},
 						{
 							"type": "entries",
 							"name": "(Defensive) Anguished Strike.",
 							"entries": [
-								"When you hit with a melee attack, you may either gain temporary hit points equal to your current Anguish or gain 1 Anguish."
+								"When you hit with a melee attack, you may either gain temporary hit points equal to your current {@variantrule Anguish & Rhapsody|RARealms|Anguish} or gain 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}."
 							]
 						}
 					]
@@ -5542,14 +6198,14 @@
 							"type": "entries",
 							"name": "(Aggressive) Distracting Rebuke.",
 							"entries": [
-								"When you succeed on a saving throw from another creature that has at least 1 Anguish, as a reaction you may make an attack against that creature. If that attack hits, until the end of your next turn, that creature makes concentration checks with disadvantage."
+								"When you succeed on a saving throw from another creature that has at least 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}, as a reaction you may make an attack against that creature. If that attack hits, until the end of your next turn, that creature makes concentration checks with disadvantage."
 							]
 						},
 						{
 							"type": "entries",
 							"name": "(Defensive) Enduring Rebuke.",
 							"entries": [
-								"When another creature hits you with an attack and you have 1 or more Anguish, as a reaction you may remove 1 Anguish from yourself to increase armor class by an amount equal to your Dexterity modifier against the triggering attack."
+								"When another creature hits you with an attack and you have 1 or more {@variantrule Anguish & Rhapsody|RARealms|Anguish}, as a reaction you may remove 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} from yourself to increase armor class by an amount equal to your Dexterity modifier against the triggering attack."
 							]
 						}
 					]
@@ -5573,14 +6229,14 @@
 							"type": "entries",
 							"name": "(Aggressive) Domineering Burst.",
 							"entries": [
-								"When you use an Action Surge, you can use the extra action you gain to cast the Command spell. If you do so, the spell affects all creatures of your choice within 30 feet of you, that can hear you, and have at least 1 Anguish. The DC for the saving throw is equal to 8 + your Charisma modifier + your proficiency bonus + the amount of Anguish the target currently has."
+								"When you use an Action Surge, you can use the extra action you gain to cast the Command spell. If you do so, the spell affects all creatures of your choice within 30 feet of you, that can hear you, and have at least 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}. The DC for the saving throw is equal to 8 + your Charisma modifier + your proficiency bonus + the amount of {@variantrule Anguish & Rhapsody|RARealms|Anguish} the target currently has."
 							]
 						},
 						{
 							"type": "entries",
 							"name": "(Defensive) Enduring Burst.",
 							"entries": [
-								"When you use your Second Wind, you may choose to become resistant to any one of the following damage types for 1 minute: acid, cold, fire, force, lightning, necrotic, radiant, or thunder. You may choose an additional damage type for every 2 points of Anguish you have. If you have 5 or more Anguish, you may instead choose one of the damage types to become immune to rather than gain any resistances."
+								"When you use your Second Wind, you may choose to become resistant to any one of the following damage types for 1 minute: acid, cold, fire, force, lightning, necrotic, radiant, or thunder. You may choose an additional damage type for every 2 points of {@variantrule Anguish & Rhapsody|RARealms|Anguish} you have. If you have 5 or more {@variantrule Anguish & Rhapsody|RARealms|Anguish}, you may instead choose one of the damage types to become immune to rather than gain any resistances."
 							]
 						}
 					]
@@ -5670,7 +6326,7 @@
 			"level": 11,
 			"header": 2,
 			"entries": [
-				"You have learned to harness overwhelming, unending hysteria as a potent weapon. When a creature fails the saving throw for your Nerve Assault ability, as a reaction you may have them gain 1 Anguish. If as a result of this effect the creature must make a Constitution saving throw for exceeding its maximum Anguish, you may spend a ki point to impose disadvantage on that saving throw."
+				"You have learned to harness overwhelming, unending hysteria as a potent weapon. When a creature fails the saving throw for your Nerve Assault ability, as a reaction you may have them gain 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}. If as a result of this effect the creature must make a Constitution saving throw for exceeding its maximum {@variantrule Anguish & Rhapsody|RARealms|Anguish}, you may spend a ki point to impose disadvantage on that saving throw."
 			]
 		},
 		{
@@ -5683,7 +6339,7 @@
 			"level": 17,
 			"header": 2,
 			"entries": [
-				"When you are hit by an attack, you may spend a ki point to halve the damage you take from the attack and gain 2 Rhapsody."
+				"When you are hit by an attack, you may spend a ki point to halve the damage you take from the attack and gain 2 {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}."
 			]
 		},
 		{
@@ -5726,8 +6382,8 @@
 			"level": 6,
 			"header": 2,
 			"entries": [
-				"After you hit a prone creature with an unarmed attack using a kick, at the end of your turn, you may add 1 Anguish to a single creature that was hit by one of those unarmed attacks.",
-				"As an action, you may make a single unarmed kick attack against a prone creature. If you hit, the attack deals 1d6 additional bludgeoning damage for every Anguish point the target currently has."
+				"After you hit a prone creature with an unarmed attack using a kick, at the end of your turn, you may add 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} to a single creature that was hit by one of those unarmed attacks.",
+				"As an action, you may make a single unarmed kick attack against a prone creature. If you hit, the attack deals 1d6 additional bludgeoning damage for every {@variantrule Anguish & Rhapsody|RARealms|Anguish} point the target currently has."
 			]
 		},
 		{
@@ -5814,21 +6470,21 @@
 							"type": "entries",
 							"name": "Sinfeing Strike",
 							"entries": [
-								"At the end of your turn, you may add 1 Anguish to any creature you hit with 2 or more unarmed attacks this turn."
+								"At the end of your turn, you may add 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} to any creature you hit with 2 or more unarmed attacks this turn."
 							]
 						},
 						{
 							"type": "entries",
 							"name": "Searing Brand",
 							"entries": [
-								"When you hit with a melee attack using Melt Gloves, you may spend 1 ki point to leave a burning wax seal on their skin. When you do so the target is considered branded by you, and they gain 1 Anguish."
+								"When you hit with a melee attack using Melt Gloves, you may spend 1 ki point to leave a burning wax seal on their skin. When you do so the target is considered branded by you, and they gain 1 Ang{@variantrule Anguish & Rhapsody|RARealms|Anguish}uish."
 							]
 						},
 						{
 							"type": "entries",
 							"name": "Erupting Strike",
 							"entries": [
-								"As a bonus action, you may spend 1 ki point to erupt your brand into an inferno, exploiting their suffering. When you do so, remove your brand and deal 1d6 fire damage for each Anguish point that creature has. The target then removes all of their Anguish points. Double the amount of damage dice rolled for this effect after you reach 14th level in this class.."
+								"As a bonus action, you may spend 1 ki point to erupt your brand into an inferno, exploiting their suffering. When you do so, remove your brand and deal 1d6 fire damage for each {@variantrule Anguish & Rhapsody|RARealms|Anguish} point that creature has. The target then removes all of their {@variantrule Anguish & Rhapsody|RARealms|Anguish} points. Double the amount of damage dice rolled for this effect after you reach 14th level in this class.."
 							]
 						}
 					]
@@ -5845,7 +6501,7 @@
 			"level": 6,
 			"header": 2,
 			"entries": [
-				"As a bonus action you may mark yourself with a brand of wax. When you do so, you gain 1 Anguish and all melee attacks you make this round deal bonus fire damage equal to your Anguish.",
+				"As a bonus action you may mark yourself with a brand of wax. When you do so, you gain 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} and all melee attacks you make this round deal bonus fire damage equal to your {@variantrule Anguish & Rhapsody|RARealms|Anguish}.",
 				"You must be wielding Melt Gloves to benefit from this feature."
 			]
 		},
@@ -5859,7 +6515,7 @@
 			"level": 11,
 			"header": 2,
 			"entries": [
-				"Your unarmed attack range is extended to 10 feet while you are wielding a pair of Melt Gloves. In addition, as an action you may spend 2 ki points to let loose a searing arc of wax to strike foes. If you do so, all creatures within 10 feet of you must make a Dexterity saving throw against your ki save DC. On a failed save, that creature suffers 1d6 fire damage for each Anguish point it has."
+				"Your unarmed attack range is extended to 10 feet while you are wielding a pair of Melt Gloves. In addition, as an action you may spend 2 ki points to let loose a searing arc of wax to strike foes. If you do so, all creatures within 10 feet of you must make a Dexterity saving throw against your ki save DC. On a failed save, that creature suffers 1d6 fire damage for each {@variantrule Anguish & Rhapsody|RARealms|Anguish} point it has."
 			]
 		},
 		{
@@ -5872,7 +6528,7 @@
 			"level": 17,
 			"header": 2,
 			"entries": [
-				"You can focus your ki into your Melt Gloves, depositing blazing paraffin onto your skin to alter your form into a roiling elemental made of flame and wax. As an action, you may spend 2 ki points to take on this form for 1 minute. While you are transformed your melee attacks deal fire damage instead of their normal damage and the first time you enter a creature’s space on a turn that creature takes 1d10 fire damage and is set ablaze. Until a creature takes an action to douse the blaze that creature takes 1d10 fire damage at the start of each of its turns and gains 1 Anguish."
+				"You can focus your ki into your Melt Gloves, depositing blazing paraffin onto your skin to alter your form into a roiling elemental made of flame and wax. As an action, you may spend 2 ki points to take on this form for 1 minute. While you are transformed your melee attacks deal fire damage instead of their normal damage and the first time you enter a creature’s space on a turn that creature takes 1d10 fire damage and is set ablaze. Until a creature takes an action to douse the blaze that creature takes 1d10 fire damage at the start of each of its turns and gains 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish}."
 			]
 		},
 		{
@@ -6049,7 +6705,7 @@
 			"header": 2,
 			"entries": [
 				"The joy of consumption provided by your Horrorling has taught you to derive fulfillment by partaking in that act. As a reaction when you hit a creature of your size or smaller with your {@i Claws and Pincers}, you may have the target make a Strength saving throw vs your spell save DC. On a failure the target is pulled into your writhing biomass and becomes grappled and restrained by you. If the creature escapes thisgrapple, it is no longer restrained by you. You may only have1 creature restrained in this way at a time and may release arestrained creature during your turn without using an action.",
-				"If you begin your turn with a creature restrained by you in this way, you may gain 1 Rhapsody. As well, you deal bonus damage equal to your Rhapsody with your Claws and Pincers attacks that hit the restrained creature."
+				"If you begin your turn with a creature restrained by you in this way, you may gain 1 {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}. As well, you deal bonus damage equal to your {@variantrule Anguish & Rhapsody|RARealms|Anguish} with your Claws and Pincers attacks that hit the restrained creature."
 			]
 		},
 		{
@@ -6063,7 +6719,7 @@
 			"header": 2,
 			"entries": [
 				"You have fused with your Horrorling at the deepest levels. You may no longer be separated from your Horrorling. You are considered to always be under the effects of the {@i Spider Climb} spell, without requiring concentration. In addition, add 5 feet to your walking speed.",
-				"As well, being so possessed by your Horroling brings you satisfaction beyond words. You always have at least 3 Rhapsody points, and no effect or ability can bring you lower than 3."
+				"As well, being so possessed by your Horroling brings you satisfaction beyond words. You always have at least 3 {@variantrule Anguish & Rhapsody|RARealms|Anguish} points, and no effect or ability can bring you lower than 3."
 			]
 		},
 		{
@@ -6172,7 +6828,7 @@
 			"level": 10,
 			"header": 2,
 			"entries": [
-				"You have learned to consume the devotion your thrall is feeling, channeling it through yourself to your patron. As an action, you may remove any number of Rhapsody points from your thrall. When you do so, roll a number of d6 equal to the amount that was removed and either you heal that many hit points or deal that much necrotic damage to a creature you can see within 120 feet of you. In either case, your thrall is dealt necrotic damage equal to the amount rolled."
+				"You have learned to consume the devotion your thrall is feeling, channeling it through yourself to your patron. As an action, you may remove any number of {@variantrule Anguish & Rhapsody|RARealms|Anguish} points from your thrall. When you do so, roll a number of d6 equal to the amount that was removed and either you heal that many hit points or deal that much necrotic damage to a creature you can see within 120 feet of you. In either case, your thrall is dealt necrotic damage equal to the amount rolled."
 			]
 		},
 		{
@@ -6185,7 +6841,7 @@
 			"level": 14,
 			"header": 2,
 			"entries": [
-				"You have become adept at filling your thrall with satisfaction at being in service to you. As a bonus action, while your thrall is within 30 feet of you, you may add 1 Rhapsody to them."
+				"You have become adept at filling your thrall with satisfaction at being in service to you. As a bonus action, while your thrall is within 30 feet of you, you may add 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} to them."
 			]
 		},
 		{
@@ -6358,7 +7014,7 @@
 							"type": "entries",
 							"name": "Divinity Brought Forth",
 							"entries": [
-								"At the end of your turn, you may gain 1 Rhapsody for each tendril within 10 feet of you."
+								"At the end of your turn, you may gain 1 {@variantrule Anguish & Rhapsody|RARealms|Anguish} for each tendril within 10 feet of you."
 							]
 						},
 						{
@@ -6372,7 +7028,7 @@
 							"type": "entries",
 							"name": "Lash Out",
 							"entries": [
-								"As an action, you may have a number of your tendrils up to an amount equal to your Rhapsody, to a maximum equal to your proficiency bonus, make a melee attack against a creature within 10 feet of them. You may add your spell attack bonus to their hit roll and on a hit a tendril deals 1d6 + your current Rhapsody bludgeoning damage to the target. These attacks may never benefit from the Slamming Strike ability."
+								"As an action, you may have a number of your tendrils up to an amount equal to your {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}, to a maximum equal to your proficiency bonus, make a melee attack against a creature within 10 feet of them. You may add your spell attack bonus to their hit roll and on a hit a tendril deals 1d6 + your current {@variantrule Anguish & Rhapsody|RARealms|Anguish} bludgeoning damage to the target. These attacks may never benefit from the Slamming Strike ability."
 							]
 						}
 					]
@@ -6389,7 +7045,7 @@
 			"level": 10,
 			"header": 2,
 			"entries": [
-				"When you start your turn succumbed you may gain temporary hit points equal to double the amount of Rhapsody points you have, up to a maximum of the number of levels you possess in the Warlock class."
+				"When you start your turn succumbed you may gain temporary hit points equal to double the amount of {@variantrule Anguish & Rhapsody|RARealms|Anguish} points you have, up to a maximum of the number of levels you possess in the Warlock class."
 			]
 		},
 		{
@@ -7032,7 +7688,7 @@
 				"You gain Blindsight (60 feet), Telepathy (300 feet), no longer require the verbal component for spells, become immune to being charmed or frightened, and cannot gain Rhapsody",
 				{
 					"type": "inset",
-					"name": "Optional Feature (If you use optional Anguish & Rhapsody rules)",
+					"name": "Optional Feature (If you use optional {@variantrule Anguish & Rhapsody|RARealms} rules)",
 					"entries": [
 						"You can no longer gain any Rhapsody points"
 					]
@@ -7943,8 +8599,9 @@
 			"name": "Anguish Expertise",
 			"source": "RARealms",
 			"entries": [
-				"You have become specialized in both doling out and enduring Anguish. When you roll any dice that either utilizes Anguish (such as dealing an additional {@damage 1d6} damage for each point of Anguish a creature has) or to determine a value of Anguish to be added to a creature, you may reroll results of 1 or 2 on those dice. You must use the result from the reroll, even if it is also a 1 or 2."
-			]
+				"You have become specialized in both doling out and enduring {@variantrule Anguish & Rhapsody|RARealms|Anguish}. When you roll any dice that either utilizes {@variantrule Anguish & Rhapsody|RARealms|Anguish} (such as dealing an additional {@damage 1d6} damage for each point of {@variantrule Anguish & Rhapsody|RARealms|Anguish} a creature has) or to determine a value of {@variantrule Anguish & Rhapsody|RARealms|Anguish} to be added to a creature, you may reroll results of 1 or 2 on those dice. You must use the result from the reroll, even if it is also a 1 or 2."
+			],
+            "miscTags": ["Anguish"]
 		},
 		{
 			"name": "Caustic Genealogy",
@@ -7999,14 +8656,15 @@
 			"name": "Devious Frenzy",
 			"source": "RARealms",
 			"entries": [
-				"Glee at the suffering of others spurs you to action. When a creature you can see within 60 feet of you gains any amount of Anguish, as a reaction you may make a single melee attack against a creature you can reach. You make this attack after the effect that added Anguish to the creature is resolved. If the creature that gained Anguish exceeded its maximum and failed the Constitution saving throw for doing so, your attack critically hits on an unmodified roll of 18-20."
-			]
+				"Glee at the suffering of others spurs you to action. When a creature you can see within 60 feet of you gains any amount of {@variantrule Anguish & Rhapsody|RARealms|Anguish}, as a reaction you may make a single melee attack against a creature you can reach. You make this attack after the effect that added {@variantrule Anguish & Rhapsody|RARealms|Anguish} to the creature is resolved. If the creature that gained {@variantrule Anguish & Rhapsody|RARealms|Anguish} exceeded its maximum and failed the Constitution saving throw for doing so, your attack critically hits on an unmodified roll of 18-20."
+			],
+            "miscTags": ["Anguish"]
 		},
 		{
 			"name": "Rhapsody Expertise",
 			"source": "RARealms",
 			"entries": [
-				"You have become specialized in both the application and reception of Rhapsody. When you roll any dice that either utilizes Rhapsody (such as healing an additional {@dice 1d6} hit points for each point of Rhapsody a creature has) or to determine a value of Rhapsody to be added to a creature, you may reroll results of 1 or 2 on those dice. You must use the result from the reroll, even if it is also a 1 or 2."
+				"You have become specialized in both the application and reception of {@variantrule Anguish & Rhapsody|RARealms|Rhapsody}. When you roll any dice that either utilizes {@variantrule Anguish & Rhapsody|RARealms|Anguish} (such as healing an additional {@dice 1d6} hit points for each point of {@variantrule Anguish & Rhapsody|RARealms|Anguish} a creature has) or to determine a value of {@variantrule Anguish & Rhapsody|RARealms|Anguish} to be added to a creature, you may reroll results of 1 or 2 on those dice. You must use the result from the reroll, even if it is also a 1 or 2."
 			]
 		},
 		{
@@ -8019,7 +8677,7 @@
 			],
 			"entries": [
 				"You are well versed in experiencing intense emotions and thus are familiar with keeping your wits about you when subjected to them. When you are required to make a Constitution saving throw due to exceeding your maximum",
-				"Anguish or Rhapsody, you may make that saving throw with advantage. You may also choose to gain 1 less Rhapsody or Anguish (to a minimum of 1) when you gain any amount of either."
+				"Anguish or Rhapsody, you may make that saving throw with advantage. You may also choose to gain 1 less {@variantrule Anguish & Rhapsody|RARealms|Rhapsody or Anguish} (to a minimum of 1) when you gain any amount of either."
 			]
 		}
 	]
